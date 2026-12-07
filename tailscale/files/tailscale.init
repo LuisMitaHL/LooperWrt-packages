@@ -23,14 +23,15 @@ start_service() {
   config_get gomemlimit "settings" gomemlimit 90MiB
   config_get netmap_cache "settings" netmap_cache ram
 
-  # Netmap cache placement. tailscaled v1.104 has no cache-dir flag of its
-  # own: it derives the cache from the state file's directory (varRoot
+  # Netmap cache placement. tailscaled has no cache-dir flag of its own: it
+  # derives the cache from the state file's directory (varRoot
   # /etc/tailscale -> profile-data/<profileID>/netmap-cache, see
   # ipn/ipnlocal/diskcache.go). 'ram' symlinks that directory onto tmpfs so
   # the per-peer / per-netmap rewrites never touch the flash overlay -- the
   # cache is disposable and only needs to outlive a tailscaled respawn, not a
-  # reboot. 'off' keeps the tmpfs symlink (the home-DERP write path is NOT
-  # gated by the env knob in 1.104.1) and disables the cache in tailscaled.
+  # reboot. 'off' keeps the tmpfs symlink and disables the cache in
+  # tailscaled (the home-DERP write path ignored the env knob until 1.106.4;
+  # it honours it now, so 'off' really does skip every write).
   # 'flash' leaves upstream behaviour, for anyone who wants to survive a
   # reboot with the control plane unreachable.
   #
@@ -74,8 +75,10 @@ start_service() {
   # Netmap caching opt-out (uci tailscale.settings.netmap_cache='off').
   # TS_USE_CACHED_NETMAP is a hidden envknob defaulting to true; 'false'
   # makes tailscaled discard the cache and skip both the write and the load
-  # path. Note the tailnet's 'disable-cache-network-maps' node attribute is
-  # NOT honoured by 1.104.1, so this is the only local switch there is.
+  # path. The envknob is ANDed with the tailnet's 'cache-network-maps' node
+  # attribute (the opt-out attribute 'disable-cache-network-maps' is still
+  # unwired upstream in 1.106.4), so setting it to 'false' is the only local
+  # switch there is.
   [ "$netmap_cache" = off ] && procd_append_param env TS_USE_CACHED_NETMAP=false
 
   # Set the port to listen on for incoming VPN packets.
