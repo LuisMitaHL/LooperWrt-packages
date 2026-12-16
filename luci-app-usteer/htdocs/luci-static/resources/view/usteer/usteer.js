@@ -341,6 +341,368 @@ const Settingstitle = form.DummyValue.extend({
 	}
 });
 
+const USTEER_DEFAULTS = {
+	roam_scan_snr: '-65',
+	roam_trigger_snr: '0',
+	roam_trigger_interval: '30000',
+	signal_diff_threshold: '8',
+	aggressiveness: '3',
+	roam_scan_interval: '20000',
+	roam_scan_tries: '3',
+	roam_kick_delay: '10000',
+	steer_reject_timeout: '60000',
+	band_steering_interval: '30000',
+	band_steering_min_snr: '-60',
+	band_steering_signal_threshold: '5',
+	load_balancing_threshold: '0',
+	band_steering_threshold: '5',
+	load_kick_enabled: '0',
+	load_kick_threshold: '75',
+	load_kick_delay: '10000',
+	load_kick_min_clients: '10',
+	min_snr: '0',
+	min_connect_snr: '0',
+	min_snr_kick_delay: '5000',
+	assoc_steering: '0',
+	probe_steering: '0'
+};
+
+function profileFeature(enabled, text) {
+	return { enabled: enabled, text: text };
+}
+
+function makeProfile(id, title, description, values, features) {
+	return {
+		id: id,
+		title: title,
+		description: description,
+		values: Object.assign({}, USTEER_DEFAULTS, values),
+		features: features
+	};
+}
+
+const USTEER_PROFILES = [
+	makeProfile('standard', _('Standard roaming'),
+		_('Upstream usteer-ng defaults. A balanced starting point for typical multi-AP homes and small offices.'),
+		{},
+		[
+			profileFeature(true, _('Balanced AP-to-AP steering (scan at -65 dBm, 8 dB difference)')),
+			profileFeature(true, _('BSS transition with disassociation imminent and timer (aggressiveness 3)')),
+			profileFeature(true, _('2.4 → 5 GHz band steering every 30 s down to -60 dBm')),
+			profileFeature(true, _('60 s cooldown after a client rejects steering')),
+			profileFeature(false, _('Load balancing between APs (disabled)')),
+			profileFeature(false, _('Minimum-signal kicks (disabled)')),
+			profileFeature(false, _('Association or probe-request steering (disabled)'))
+		]),
+	makeProfile('fast', _('Fast roaming (moving clients)'),
+		_('Prioritizes quick handoffs for moving clients such as phones in cars, warehouse scanners or handhelds. Expect more frequent steering requests and stronger signal kicks.'),
+		{
+			roam_scan_snr: '-60',
+			roam_trigger_snr: '-68',
+			roam_trigger_interval: '10000',
+			signal_diff_threshold: '4',
+			aggressiveness: '4',
+			roam_scan_interval: '5000',
+			roam_scan_tries: '2',
+			roam_kick_delay: '3000',
+			steer_reject_timeout: '30000',
+			band_steering_interval: '15000',
+			band_steering_min_snr: '-65',
+			band_steering_signal_threshold: '3',
+			min_snr: '-78',
+			min_snr_kick_delay: '2000'
+		},
+		[
+			profileFeature(true, _('Fast AP-to-AP steering (scan at -60 dBm, 4 dB difference)')),
+			profileFeature(true, _('Scans every 5 s and forced roam trigger below -68 dBm')),
+			profileFeature(true, _('Forced disassociation after a short timer (aggressiveness 4)')),
+			profileFeature(true, _('Fast 2.4 → 5 GHz band steering every 15 s down to -65 dBm')),
+			profileFeature(true, _('Minimum-signal kick after 2 s below -78 dBm')),
+			profileFeature(false, _('Load balancing between APs (disabled)')),
+			profileFeature(false, _('Association or probe-request steering (disabled)'))
+		]),
+	makeProfile('long_range', _('Long range / far routers'),
+		_('For large sites or widely spaced APs where clients spend time far from an access point. Lower thresholds and longer delays keep clients connected until roaming is clearly worthwhile.'),
+		{
+			roam_scan_snr: '-72',
+			roam_trigger_snr: '-82',
+			roam_trigger_interval: '45000',
+			signal_diff_threshold: '10',
+			aggressiveness: '2',
+			roam_scan_interval: '30000',
+			roam_kick_delay: '15000',
+			steer_reject_timeout: '120000',
+			band_steering_interval: '60000',
+			band_steering_min_snr: '-55',
+			band_steering_signal_threshold: '8',
+			min_snr: '-85',
+			min_snr_kick_delay: '10000'
+		},
+		[
+			profileFeature(true, _('Late AP-to-AP steering (scan at -72 dBm, 10 dB difference)')),
+			profileFeature(true, _('Forced roam trigger below -82 dBm')),
+			profileFeature(true, _('Patient steering with a 30 s scan interval (aggressiveness 2)')),
+			profileFeature(true, _('Long 120 s cooldown after client rejection')),
+			profileFeature(true, _('Minimum-signal kick after 10 s below -85 dBm')),
+			profileFeature(true, _('Cautious 2.4 → 5 GHz band steering every 60 s down to -55 dBm')),
+			profileFeature(false, _('Load balancing between APs (disabled)')),
+			profileFeature(false, _('Association or probe-request steering (disabled)'))
+		]),
+	makeProfile('high_density', _('High-density / crowded venues'),
+		_('For offices, schools, event spaces and other sites with many nearby APs. Spreads clients more actively across APs and bands and uses load-based kicks under congestion.'),
+		{
+			roam_trigger_snr: '-72',
+			roam_trigger_interval: '20000',
+			roam_scan_interval: '15000',
+			roam_kick_delay: '8000',
+			steer_reject_timeout: '45000',
+			band_steering_interval: '20000',
+			band_steering_min_snr: '-62',
+			band_steering_signal_threshold: '4',
+			load_balancing_threshold: '2',
+			band_steering_threshold: '3',
+			load_kick_enabled: '1',
+			load_kick_threshold: '70',
+			load_kick_delay: '10000',
+			load_kick_min_clients: '8',
+			assoc_steering: '1'
+		},
+		[
+			profileFeature(true, _('Balanced AP steering (scan at -65 dBm, 8 dB difference, aggressiveness 3)')),
+			profileFeature(true, _('Lighter 2.4 → 5 GHz steering every 20 s down to -62 dBm')),
+			profileFeature(true, _('Load balancing between APs (2-station delta between APs)')),
+			profileFeature(true, _('Load kicks above 70% channel load with at least 8 clients')),
+			profileFeature(true, _('Association steering helps new clients pick an AP')),
+			profileFeature(false, _('Minimum-signal kicks (disabled)')),
+			profileFeature(false, _('Probe-request steering (disabled)'))
+		]),
+	makeProfile('prefer_5ghz', _('Prefer 5 GHz when possible'),
+		_('Pushes 5 GHz-capable clients toward the 5 GHz band while keeping ordinary AP roaming. Works best with the same SSID on both bands; clients must be seen on 5 GHz first.'),
+		{
+			roam_trigger_snr: '-72',
+			band_steering_interval: '10000',
+			band_steering_min_snr: '-68',
+			band_steering_signal_threshold: '3',
+			assoc_steering: '1'
+		},
+		[
+			profileFeature(true, _('Aggressive 2.4 → 5 GHz band steering every 10 s down to -68 dBm')),
+			profileFeature(true, _('Association steering helps new clients choose 5 GHz')),
+			profileFeature(true, _('Balanced AP-to-AP roaming (aggressiveness 3, 8 dB difference)')),
+			profileFeature(true, _('Forced roam trigger below -72 dBm')),
+			profileFeature(false, _('2.4 GHz-only clients are not forced off')),
+			profileFeature(false, _('Load balancing and load kicks (disabled)')),
+			profileFeature(false, _('Minimum-signal kicks (disabled)'))
+		]),
+	makeProfile('legacy_iot', _('Legacy / IoT friendly'),
+		_('Favor stability for older clients, IoT devices, printers and smart-home gear that may not tolerate aggressive steering or band changes.'),
+		{
+			roam_scan_snr: '-75',
+			roam_trigger_snr: '-82',
+			roam_trigger_interval: '60000',
+			signal_diff_threshold: '12',
+			aggressiveness: '1',
+			roam_scan_interval: '30000',
+			roam_scan_tries: '2',
+			roam_kick_delay: '15000',
+			steer_reject_timeout: '120000',
+			band_steering_interval: '0'
+		},
+		[
+			profileFeature(true, _('Passive BSS transition requests only (aggressiveness 1)')),
+			profileFeature(true, _('Conservative AP steering (scan at -75 dBm, 12 dB difference)')),
+			profileFeature(true, _('Slow 30 s scan interval and 120 s rejection cooldown')),
+			profileFeature(true, _('No minimum-signal disconnects')),
+			profileFeature(false, _('Band steering (disabled)')),
+			profileFeature(false, _('Load balancing and load kicks (disabled)')),
+			profileFeature(false, _('Association or probe-request steering (disabled)'))
+		]),
+	makeProfile('single_ap', _('Single AP / monitoring only'),
+		_('Disables automatic client steering on a standalone access point while keeping usteer running for status, hearing maps and neighbor monitoring.'),
+		{
+			roam_scan_snr: '0',
+			roam_trigger_snr: '0',
+			aggressiveness: '0',
+			band_steering_interval: '0',
+			band_steering_signal_threshold: '0'
+		},
+		[
+			profileFeature(true, _('Status, hearing map and neighbor monitoring remain available')),
+			profileFeature(false, _('Automatic AP-to-AP roaming (aggressiveness 0, scan threshold 0)')),
+			profileFeature(false, _('2.4 → 5 GHz band steering (disabled)')),
+			profileFeature(false, _('AP load balancing and load kicks (disabled)')),
+			profileFeature(false, _('Minimum-signal disconnects (disabled)')),
+			profileFeature(false, _('Association or probe-request steering (disabled)'))
+		])
+];
+
+function profileOptionSupported(option) {
+	if (option === 'aggressiveness')
+		return !!(Initscript && Initscript.includes('aggressiveness'));
+	if (option === 'band_steering_signal_threshold')
+		return !!(Initscript && Initscript.includes('band_steering_signal_threshold'));
+	return true;
+}
+
+function profileEffectiveValue(section_id, option) {
+	const value = uci.get('usteer', section_id, option);
+	if (value == null || value === '')
+		return String(USTEER_DEFAULTS[option] ?? '');
+	return String(value);
+}
+
+function detectProfile(section_id) {
+	for (const profile of USTEER_PROFILES) {
+		let matches = true;
+		for (const option of Object.keys(USTEER_DEFAULTS)) {
+			if (!profileOptionSupported(option))
+				continue;
+			if (profileEffectiveValue(section_id, option) !== profile.values[option]) {
+				matches = false;
+				break;
+			}
+		}
+		if (matches)
+			return profile.id;
+	}
+	return '';
+}
+
+const ProfileSelector = form.DummyValue.extend({
+	renderWidget(section_id) {
+		const detected = detectProfile(section_id);
+		const optionMap = {};
+		for (const child of (this.section.children || [])) {
+			if (child.option)
+				optionMap[child.option] = child;
+		}
+
+		const select = E('select', {
+			'class': 'cbi-input-select',
+			'id': 'usteer-profile-select',
+			'style': 'min-width: 22rem; max-width: 100%;'
+		}, [
+			E('option', { 'value': '' }, _('Custom / current settings')),
+			...USTEER_PROFILES.map(profile => E('option', { 'value': profile.id }, profile.title))
+		]);
+		select.value = detected || '';
+
+		const applyButton = E('button', {
+			'class': 'btn cbi-button cbi-button-action',
+			'type': 'button'
+		}, _('Apply profile values'));
+
+		const details = E('div', {
+			'style': 'margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(127,127,127,0.35); border-radius: 4px; background: var(--background-color-high, rgba(127,127,127,0.08));'
+		});
+
+		const notice = E('div', {
+			'class': 'alert-message info',
+			'role': 'status',
+			'style': 'display: none; margin-top: 10px; padding: 8px 10px; border-left: 3px solid #2e7d32;'
+		});
+
+		const updateDetails = (profileId) => {
+			const profile = USTEER_PROFILES.find(item => item.id === profileId);
+			applyButton.disabled = !profile;
+			notice.style.display = 'none';
+
+			if (!profile) {
+				dom.content(details, [
+					E('div', { 'style': 'font-weight: 600; margin-bottom: 4px;' }, _('Custom configuration')),
+					E('div', {}, _('The current settings do not match a built-in profile. Select a profile above to preview its settings and values.'))
+				]);
+				return;
+			}
+
+			const isCurrent = detected && detected === profile.id;
+			const featureList = E('ul', {
+				'style': 'margin: 6px 0 0; padding-left: 0; list-style: none;'
+			}, profile.features.map(feature => E('li', {
+				'style': 'margin: 3px 0;'
+			}, [
+				E('span', {
+					'aria-hidden': 'true',
+					'style': 'font-weight: 700; margin-right: 6px; color: ' + (feature.enabled ? '#2e7d32' : '#c62828') + ';'
+				}, feature.enabled ? '✓' : '✗'),
+				E('span', {
+					'style': feature.enabled ? '' : 'color: var(--text-color-medium, inherit);'
+				}, feature.text)
+			])));
+
+			dom.content(details, [
+				E('div', { 'style': 'font-weight: 600; margin-bottom: 4px;' }, [
+					profile.title,
+					isCurrent ? E('span', {
+						'style': 'font-weight: normal; margin-left: 8px; color: var(--text-color-medium, inherit);'
+					}, _('(matches current settings)')) : null
+				]),
+				E('div', { 'style': 'margin-bottom: 8px;' }, profile.description),
+				E('div', { 'style': 'font-weight: 600;' }, _('What this profile does')),
+				featureList
+			]);
+		};
+
+		updateDetails(detected);
+
+		select.addEventListener('change', () => {
+			updateDetails(select.value);
+		});
+
+		applyButton.addEventListener('click', () => {
+			const profile = USTEER_PROFILES.find(item => item.id === select.value);
+			if (!profile)
+				return;
+
+			const skipped = [];
+			for (const option of Object.keys(profile.values)) {
+				if (!profileOptionSupported(option)) {
+					skipped.push(option);
+					continue;
+				}
+
+				const field = optionMap[option];
+				const widget = field ? field.getUIElement(section_id) : null;
+				if (!widget) {
+					skipped.push(option);
+					continue;
+				}
+
+				widget.setValue(String(profile.values[option]));
+
+				const node = widget.node;
+				const input = node && (node.matches('input,select,textarea') ? node : node.querySelector('input,select,textarea'));
+				if (input) {
+					input.dispatchEvent(new Event('input', { bubbles: true }));
+					input.dispatchEvent(new Event('change', { bubbles: true }));
+				}
+			}
+
+			updateDetails(profile.id);
+			notice.textContent = _('Profile values loaded into the fields below. Review them and click Save & Apply to activate.');
+			if (skipped.length)
+				notice.appendChild(document.createTextNode(' ' + _('Some options were not available in this form and were skipped.')));
+			notice.style.display = 'block';
+		});
+
+		const panel = E('div', {
+			'style': 'margin: 8px 0 20px; padding: 14px; border: 1px solid rgba(127,127,127,0.35); border-radius: 6px;'
+		}, [
+			E('h4', { 'style': 'margin: 0 0 6px;' }, _('Roaming profile')),
+			E('div', { 'style': 'margin-bottom: 10px;' },
+				_('Choose a tuning preset for your deployment situation. Selecting a profile only previews it; click Apply profile values to fill the steering fields below. Other settings such as network, syslog and SSIDs are never changed.')),
+			E('div', { 'style': 'display: flex; flex-wrap: wrap; gap: 8px; align-items: center;' }, [
+				select,
+				applyButton
+			]),
+			details,
+			notice
+		]);
+
+		return panel;
+	}
+});
+
 let footerdata;
 const Settingsfooter = form.DummyValue.extend({
 	renderWidget() {
@@ -490,6 +852,9 @@ return view.extend({
 		}
 
 		o = s.taboption('settings', Settingstitle);
+		o.readonly = true;
+
+		o = s.taboption('settings', ProfileSelector);
 		o.readonly = true;
 
 		o = s.taboption('settings', widgets.NetworkSelect, 'network', _('Network'), _('The network interface for inter-AP communication'));
