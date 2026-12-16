@@ -14,12 +14,12 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME    := antilag
 PKG_VERSION := 1.0.0
-PKG_RELEASE := 9
+PKG_RELEASE := 10
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/LuisMitaHL/laotrared-openwrt-antilag
 PKG_SOURCE_DATE:=2026-12-16
-PKG_SOURCE_VERSION:=51b6cb61eb659d8a22e787271772accdbb96cbd0
+PKG_SOURCE_VERSION:=6931b9ce2eeecf0eb16c071f1e03262cd671d16f
 
 PKG_MIRROR_HASH:=skip
 
