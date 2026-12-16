@@ -15,13 +15,24 @@ let Hosts, Remotehosts, Remoteinfo, Localinfo, Clients, WifiNetworks, Initscript
 const dns_cache = [];
 const hostapdClientData = [];
 
+function getHostLabel(addr) {
+	const hostInfo = Remotehosts && typeof Remotehosts === 'object' && Remotehosts[addr]
+		? Remotehosts[addr]['host_info'] : null;
+
+	if (hostInfo && typeof hostInfo['hostname'] === 'string' && hostInfo['hostname'].length)
+		return hostInfo['hostname'];
+
+	if (typeof dns_cache[addr] === 'string' && dns_cache[addr].length)
+		return dns_cache[addr];
+
+	return addr;
+}
+
 function SplitWlan(wlan) {
 	let wlansplit = [];
 	if (typeof wlan.split('#')[1] !== 'undefined') {
 		wlansplit=wlan.split('#');
-		if (typeof dns_cache[wlansplit[0]] !== 'undefined') {
-			wlansplit[0]=dns_cache[wlansplit[0]];
-		}
+		wlansplit[0]=getHostLabel(wlansplit[0]);
 	} else {
 		wlansplit[0]=_('This AP'); 
 		wlansplit[1]=wlan; 
@@ -237,32 +248,41 @@ const callNetworkRrdnsLookup = rpc.declare({
 
 function collectRemoteHosts (remotehosttableentries,Remotehosts) {
 	const getUndefinedDnsCacheIPs = (Remotehosts, dns_cache) =>
-		Object.keys(Remotehosts).filter(IPaddr => !dns_cache.hasOwnProperty(IPaddr));
+		Object.keys(Remotehosts).filter(IPaddr => {
+			const hostInfo = Remotehosts[IPaddr]['host_info'];
+			if (hostInfo && typeof hostInfo['hostname'] === 'string' && hostInfo['hostname'].length)
+				return false;
+
+			return !dns_cache.hasOwnProperty(IPaddr);
+		});
 
 	const ipAddrs = getUndefinedDnsCacheIPs(Remotehosts, dns_cache);
 
-	L.resolveDefault(callNetworkRrdnsLookup(ipAddrs, 1000, 1000), {}).then(function(replies) {
-				for (let address of ipAddrs) {
-					if (!address)
-						continue;
-					if (replies[address]) {
-						dns_cache[address] = replies[address];
-						continue;
-					} else {
-						if (Hosts.length >0)
-							dns_cache[address]=Hosts[
-								Object.keys(Hosts).find(mac =>   
-									((typeof Hosts[mac]['name'] !== 'undefined') && 
-										((Object.keys(Hosts[mac]['ip6addrs']).find(IPaddr2 => (address === Hosts[mac]['ip6addrs'][IPaddr2]))) ||
-										(Object.keys(Hosts[mac]['ipaddrs']).find(IPaddr2 => (address === Hosts[mac]['ipaddrs'][IPaddr2])))))
-										)
-								]['name'];
-					}
+	if (ipAddrs.length > 0) {
+		L.resolveDefault(callNetworkRrdnsLookup(ipAddrs, 1000, 1000), {}).then(function(replies) {
+			for (let address of ipAddrs) {
+				if (!address)
+					continue;
+				if (replies[address]) {
+					dns_cache[address] = replies[address];
+					continue;
 				}
-	});
+
+				const host = Hosts && typeof Hosts === 'object'
+					? Object.values(Hosts).find(function(hint) {
+						const addrs = [].concat(hint['ipaddrs'] || [], hint['ip6addrs'] || []);
+						return addrs.includes(address);
+					})
+					: null;
+
+				if (host && typeof host['name'] === 'string' && host['name'].length)
+					dns_cache[address] = host['name'];
+			}
+		});
+	}
 
 	for (let IPaddr in Remotehosts) {
-		remotehosttableentries.push([IPaddr,'%h'.format(dns_cache[IPaddr]),'%h'.format(Remotehosts[IPaddr]['id'])]);
+		remotehosttableentries.push([IPaddr,'%h'.format(getHostLabel(IPaddr)),'%h'.format(Remotehosts[IPaddr]['id'])]);
 	}
 }
 
