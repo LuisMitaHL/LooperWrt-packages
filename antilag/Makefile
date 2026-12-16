@@ -33,7 +33,7 @@ define Package/antilag
   SECTION  := net
   CATEGORY := Network
   TITLE    := Antilag
-  DEPENDS  := +libubox +libuci +kmod-ifb +kmod-sched-cake \
+  DEPENDS  := +libubox +libubus +libuci +kmod-ifb +kmod-sched-cake \
               +kmod-sched-core
 endef
 
@@ -59,6 +59,7 @@ endef
 define Package/antilag/postinst
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] && exit 0
+/etc/init.d/rpcd reload
 /etc/init.d/antilag enable
 /etc/init.d/antilag start
 exit 0
@@ -78,7 +79,7 @@ define Build/Compile
 		--no-print-directory \
 		CC="$(TARGET_CC)" \
 		CFLAGS="$(TARGET_CFLAGS) -O2 -pipe -I$(STAGING_DIR)/usr/include" \
-		LDFLAGS="$(TARGET_LDFLAGS) -L$(STAGING_DIR)/usr/lib -lubox -luci"
+		LDFLAGS="$(TARGET_LDFLAGS) -L$(STAGING_DIR)/usr/lib -lubox -lubus -luci"
 	$(TARGET_CROSS)strip --strip-unneeded \
 		$(PKG_BUILD_DIR)/src/antilag
 endef
@@ -90,6 +91,10 @@ define Package/antilag/install
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/root/etc/init.d/antilag \
 		$(1)/etc/init.d/
+
+	$(INSTALL_DIR) $(1)/usr/libexec/rpcd
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/root/usr/libexec/rpcd/luci.antilag \
+		$(1)/usr/libexec/rpcd/
 
 	$(INSTALL_DIR) $(1)/etc/config
 	$(INSTALL_CONF) $(PKG_BUILD_DIR)/root/etc/config/antilag \
