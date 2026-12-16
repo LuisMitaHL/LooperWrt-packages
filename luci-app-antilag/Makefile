@@ -13,12 +13,12 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME    := luci-app-antilag
 PKG_VERSION := 1.0.0
-PKG_RELEASE := 8
+PKG_RELEASE := 9
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/LuisMitaHL/laotrared-openwrt-antilag
 PKG_SOURCE_DATE:=2026-12-16
-PKG_SOURCE_VERSION:=6931b9ce2eeecf0eb16c071f1e03262cd671d16f
+PKG_SOURCE_VERSION:=49cd87ffcf75156564d27496e8059fc13da51f53
 
 PKG_MIRROR_HASH:=skip
 

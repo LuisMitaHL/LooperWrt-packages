@@ -14,27 +14,30 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME    := antilag
 PKG_VERSION := 1.0.0
-PKG_RELEASE := 10
+PKG_RELEASE := 11
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/LuisMitaHL/laotrared-openwrt-antilag
 PKG_SOURCE_DATE:=2026-12-16
-PKG_SOURCE_VERSION:=6931b9ce2eeecf0eb16c071f1e03262cd671d16f
+PKG_SOURCE_VERSION:=49cd87ffcf75156564d27496e8059fc13da51f53
 
 PKG_MIRROR_HASH:=skip
 
 PKG_LICENSE         := GPL-2.0-or-later
 PKG_MAINTAINER      := kamikaonashi
 PKG_BUILD_PARALLEL  := 1
+PKG_BUILD_DEPENDS   := bpf-headers
 
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/bpf.mk
 
 define Package/antilag
   SECTION  := net
   CATEGORY := Network
   TITLE    := Antilag
-  DEPENDS  := +libubox +libubus +libuci +kmod-ifb +kmod-sched-cake \
-              +kmod-sched-core +kmod-inet-diag
+  DEPENDS  := +libubox +libubus +libuci +libbpf +kmod-ifb \
+              +kmod-sched-cake +kmod-sched-core +kmod-sched-bpf \
+              +kmod-inet-diag $(BPF_DEPENDS)
 endef
 
 define Package/antilag/description
@@ -74,12 +77,13 @@ exit 0
 endef
 
 define Build/Compile
+	$(call CompileBPF,$(PKG_BUILD_DIR)/src/antilag_tc.bpf.c)
 	$(MAKE) -C $(PKG_BUILD_DIR)/src \
 		-f Makefile.local \
 		--no-print-directory \
 		CC="$(TARGET_CC)" \
 		CFLAGS="$(TARGET_CFLAGS) -O2 -pipe -I$(STAGING_DIR)/usr/include" \
-		LDFLAGS="$(TARGET_LDFLAGS) -L$(STAGING_DIR)/usr/lib -lubox -lubus -luci"
+		LDFLAGS="$(TARGET_LDFLAGS) -L$(STAGING_DIR)/usr/lib -lubox -lubus -luci -lbpf -lelf -lz"
 	$(TARGET_CROSS)strip --strip-unneeded \
 		$(PKG_BUILD_DIR)/src/antilag
 endef
@@ -87,6 +91,9 @@ endef
 define Package/antilag/install
 	$(INSTALL_DIR) $(1)/usr/sbin
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/src/antilag $(1)/usr/sbin/
+
+	$(INSTALL_DIR) $(1)/usr/lib/bpf
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/src/antilag_tc.bpf.o $(1)/usr/lib/bpf/antilag_tc.o
 
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/root/etc/init.d/antilag \
