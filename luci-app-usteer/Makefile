@@ -14,7 +14,9 @@ include $(TOPDIR)/rules.mk
 #
 
 PKG_NAME:=luci-app-usteer
-PKG_VERSION:=1.0.0
+# Must sort above the stock luci feed's date-based version (26.xxx) so apk
+# installs this fork instead of the stock package when both feeds are indexed.
+PKG_VERSION:=9999.0.0
 PKG_RELEASE:=1
 
 PKG_LICENSE:=Apache-2.0
