@@ -9,15 +9,18 @@ the package table and the net-snmp rebase procedure — don't duplicate them her
 
 - Flat layout: one directory per package with its `Makefile` at the package
   root; `scripts/feeds` scans this directly. No wrapper feeds needed.
-- Overrides of stock `packages`-feed copies (`net-snmp`, `tailscale`): track
-  the upstream version, are **never HEAD-stamped**, and the builder must
-  `feeds uninstall` the stock package before `feeds install` so the feed copy
-  wins. Builder side lives in `laotrared-aurora-build/build-firmware.sh`
-  (`prepare_feeds`, `stamp_looperwrt_versions`, `verify_looperwrt`).
+- Overrides of stock feed copies: `net-snmp` and `tailscale` (packages feed)
+  track the upstream version and are **never HEAD-stamped**;
+  `luci-app-usteer` overrides the stock luci-feed copy and is HEAD-owned
+  (static base `PKG_VERSION`, stamped by the builder). All three require the
+  builder to `feeds uninstall` the stock package before `feeds install` so the
+  feed copy wins. Builder side lives in
+  `laotrared-aurora-build/build-firmware.sh` (`prepare_feeds`,
+  `stamp_looperwrt_versions`, `verify_looperwrt`).
 - HEAD-owned packages (`antilag`, `luci-app-antilag`, `tailscale-route-watchdog`,
   `mwan3-bootfix`, `snmpd-defaults`, `snmpd-librenms`, `dhcpoptinj`,
   `ap-isolation`, `ap-network-defaults`, `pasankalla`, `tailscale-lowmem`,
-  `usteer-ng`) carry a static base `PKG_VERSION`; the builder stamps `<base>.<YYYYMMDD>.<epoch>` at build time.
+  `usteer-ng`, `luci-app-usteer`) carry a static base `PKG_VERSION`; the builder stamps `<base>.<YYYYMMDD>.<epoch>` at build time.
   `snmpd-librenms` pins its upstream download in `PKG_SOURCE_VERSION`, never
   in `PKG_VERSION`; `dhcpoptinj` follows the same rule (HTTPS git pin at
   `https://github.com/LuisMitaHL/dhcpoptinj`).
