@@ -14,7 +14,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME    := antilag
 PKG_VERSION := 1.0.0
-PKG_RELEASE := 6
+PKG_RELEASE := 7
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/LuisMitaHL/laotrared-openwrt-antilag
@@ -34,7 +34,7 @@ define Package/antilag
   CATEGORY := Network
   TITLE    := Antilag
   DEPENDS  := +libubox +libubus +libuci +kmod-ifb +kmod-sched-cake \
-              +kmod-sched-core
+              +kmod-sched-core +kmod-inet-diag
 endef
 
 define Package/antilag/description
