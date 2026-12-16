@@ -8,12 +8,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tailscale
-PKG_VERSION:=1.106.4
+PKG_VERSION:=1.106.6
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/tailscale/tailscale/tar.gz/v$(PKG_VERSION)?
-PKG_HASH:=6bfa4ff98d97323bce5d6628b02263f6aa01ca9e956bcea1483ac8f68165a66b
+PKG_HASH:=cf9175a76c7167d0bd11d95b084cd896925ed04c48536df7031004345362e18d
 
 PKG_MAINTAINER:=Zephyr Lykos <self@mochaa.ws>, \
 		Sandro Jäckel <sandro.jaeckel@gmail.com>
@@ -22,7 +22,7 @@ PKG_LICENSE_FILES:=LICENSE
 PKG_CPE_ID:=cpe:/a:tailscale:tailscale
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/tailscale-$(PKG_VERSION)
-# v1.106.4 go.mod requires go >= 1.27.4, but the openwrt-25.12 feed default
+# v1.106.6 go.mod requires go >= 1.27.4, but the openwrt-25.12 feed default
 # (GO_DEFAULT_VERSION) is still 1.26 and golang-package.mk pins
 # GOTOOLCHAIN=local, so the generic golang/host would fail. Pin the versioned
 # host Go explicitly (same pattern as telegraf); the packages-feed
