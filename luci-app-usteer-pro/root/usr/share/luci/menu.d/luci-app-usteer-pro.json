@@ -7,7 +7,7 @@
 			"path": "usteer/usteer"
 		},
 		"depends": {
-			"acl": [ "luci-app-usteer" ]
+			"acl": [ "luci-app-usteer-pro" ]
 		}
 	}
 }

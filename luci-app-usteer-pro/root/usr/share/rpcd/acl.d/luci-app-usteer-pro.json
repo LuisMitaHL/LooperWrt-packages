@@ -1,5 +1,5 @@
 {
-  "luci-app-usteer": {
+  "luci-app-usteer-pro": {
     "description": "Grant UCI access to LuCI app usteer",
     "read": {
       "ubus": {
