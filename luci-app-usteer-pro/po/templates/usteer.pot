@@ -1,684 +1,2534 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8"
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:18-0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:729
-msgid "0 No active transition"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:280
+msgid "just now"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:730
-msgid "1 Passive BSS-transition-request"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:282
+#, javascript-format
+msgid "%ss ago"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:731
-msgid "2 BSS-transition-request with disassociation imminent"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:285
+#, javascript-format
+msgid "%sm ago"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:732
-msgid "3 BSS-transition-request with disassociation imminent and timer"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:287
+#, javascript-format
+msgid "%sh ago"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:733
-msgid ""
-"4 BSS-transition-request with disassociation imminent, timer and forced "
-"disassociation"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:308
+#: htdocs/luci-static/resources/view/usteer/usteer.js:667
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3138
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3753
+msgid "Yes"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:760
-msgid "A value of 0 disables threshold."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:308
+#: htdocs/luci-static/resources/view/usteer/usteer.js:667
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3138
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3753
+msgid "No"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:81
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:291
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:312
-msgctxt "Name or IP address of access point"
-msgid "AP"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:310
+#: htdocs/luci-static/resources/view/usteer/usteer.js:352
+#: htdocs/luci-static/resources/view/usteer/usteer.js:356
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2646
+#: htdocs/luci-static/resources/view/usteer/helpers.js:388
+msgid "None"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:148
-msgid "AP PeerKey"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:324
+msgid "Normal"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:726
-msgid "Aggressiveness"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:325
+msgid "Directional"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:739
-msgid "Aggressiveness mac list"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:326
+msgid "Edge"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:727
-msgid ""
-"Aggressiveness of BSS-transition-request to push a station to another node "
-"(AP or band)."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:327
+msgid "Last resort"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:514
-msgid "All debug messages"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:328
+msgid "Automatic"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:576
-msgid "Allow ignoring probe requests for steering purposes"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:334
+#: htdocs/luci-static/resources/view/usteer/usteer.js:337
+msgid "Auto"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:573
-msgid "Allow rejecting assoc requests for steering purposes"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:335
+msgid "Never"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:336
-msgid "Also be sure to enable rrm reports, 80211kv, etc."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:336
+msgid "Sticky"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:459
-msgid "An incorrect parameter can cause usteer to fail to start up."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:343
+#: htdocs/luci-static/resources/view/usteer/usteer.js:346
+msgid "Any method"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:573
-msgid "Assoc steering"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:344
+#: htdocs/luci-static/resources/view/usteer/usteer.js:353
+msgid "802.11v BSS transition (BSS-TM)"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:677
-msgid ""
-"Attempting to steer clients to a higher frequency-band every n ms. A value "
-"of 0 disables band-steering."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:345
+#: htdocs/luci-static/resources/view/usteer/usteer.js:354
+msgid "Probe/auth/assoc attempt"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:759
-msgid "Avoids conflicts between roaming and band-steering policies."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:355
+msgid "Kick (deauthenticate)"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:293
-msgid "BSSID"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:362
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3893
+msgid "Inherit from profile"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:677
-msgid "Band steering interval"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:363
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3895
+#, javascript-format
+msgid "Level %s (0 low – 4 high)"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:682
-msgid "Band steering min SNR"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:368
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3316
+msgid "Error"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:757
-msgid "Band steering signal threshold"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:369
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3315
+msgid "Warning"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:558
-msgid "Band steering threshold"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:370
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3314
+msgid "Notice"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:287
-msgid "Client list"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:85
-msgctxt "Connection state in usteer overview"
-msgid "Connected"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:508
-msgid "Debug level"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:501
-msgid "Disable network communication"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:652
-msgid "Enable kicking client on excessive channel load"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:699
-msgid "Event log types"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:509
-msgid "Fatal"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:84
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:295
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:315
-msgctxt "BSS operating frequency in usteer overview"
-msgid "Frequency"
-msgstr ""
-
-#: applications/luci-app-usteer/root/usr/share/rpcd/acl.d/luci-app-usteer.json:3
-msgid "Grant UCI access to LuCI app usteer"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:129
-msgid "Group addressed traffic not allowed"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:62
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:481
-msgid "Hearing map"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:318
-msgctxt "host hint in usteer overview"
-msgid "Host"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:278
-msgid "Hostname"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:277
-msgid "IP address"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:504
-msgid "IPv6 mode"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:279
-msgid "Identifier"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:616
-msgid "In case this option is disabled, the client is kicked instead"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:510
+#: htdocs/luci-static/resources/view/usteer/usteer.js:371
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3313
 msgid "Info"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:647
-msgid "Initial connect delay"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:402
+#, javascript-format
+msgid "The daemon did not provide a usable %s method (%s). This view remains usable with the available data; update usteer-pro and luci-app-usteer-pro together if the mismatch persists."
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:647
-msgid ""
-"Initial delay (ms) before responding to probe requests (to allow other APs "
-"to see packets as well)"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:402
+msgid "method missing"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:165
-msgid "Install hostapd_cli for AKM and cipher info"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:604
+#: htdocs/luci-static/resources/view/usteer/usteer.js:629
+msgid "Supported"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:82
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:292
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:313
-msgctxt "interface name in usteer overview"
-msgid "Interface name"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:604
+#: htdocs/luci-static/resources/view/usteer/usteer.js:629
+msgid "Not supported"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:563
-msgid "Interval (ms) between sending state updates to other APs"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:664
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3121
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3122
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4226
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4229
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4232
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4233
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4268
+msgid "Not reported"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:688
-msgid ""
-"Interval (ms) the device is sent a link-measurement request to help assess "
-"the bi-directional link quality."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:668
+msgid "Reported as supported"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:687
-msgid "Link measurement interval"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:668
+msgid "Reported as not supported"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:740
-msgid ""
-"List of MACs (lower case) to set aggressiveness per station, e.g. "
-"ff:ff:ff:ff:ff:ff,2"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:992
+msgid "Reload data from the daemon and /etc/config/usteer-pro"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:715
-msgid "List of SSIDs to enable steering on"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:996
+msgid "Refresh"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:298
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:316
-msgctxt "Channel load in usteer overview"
-msgid "Load"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:999
+msgid "Usteer Pro"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:553
-msgid "Load balancing threshold"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1000
+msgid "Monitor steering state and edit documented Usteer Pro configuration. No manual steering actions are sent from this page."
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:660
-msgid "Load kick delay"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1005
+msgid "Overview"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:652
-msgid "Load kick enabled"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1006
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3161
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4230
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4240
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4465
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4774
+msgid "Clients"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:665
-msgid "Load kick min clients"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:670
-msgid "Load kick reason code"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:655
-msgid "Load kick threshold"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:501
-msgid "Local mode"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:528
-msgid "Local sta timeout"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:538
-msgid "Local sta update"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:538
-msgid "Local station information update interval (ms)"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:497
-msgid "Log messages to syslog"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:299
-msgctxt "Max associated clients in usteer overview"
-msgid "Max assoc"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:518
-msgid "Max neighbor reports"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:543
-msgid "Max retry band"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:528
-msgid "Maximum amount of time (ms) a local unconnected station is tracked"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:533
-msgid "Maximum amount of time (ms) a measurement report is stored"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:523
-msgid ""
-"Maximum amount of time (ms) a station may be blocked due to policy decisions"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:548
-msgid ""
-"Maximum idle time of a station entry (ms) to be considered for policy "
-"decisions"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:609
-msgid "Maximum number of client roaming scan trigger attempts"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:543
-msgid "Maximum number of consecutive times a station may be blocked by policy"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:518
-msgid "Maximum number of neighbor reports set for a node"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:533
-msgid "Measurement report timeout"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:699
-msgid "Message types to include in log."
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:584
-msgid "Min SNR"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:589
-msgid "Min SNR kick delay"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:579
-msgid "Min connect SNR"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:682
-msgid ""
-"Minimal SNR or absolute signal a device has to maintain over "
-"band_steering_interval to be steered to a higher frequency band."
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:660
-msgid ""
-"Minimum amount of time (ms) that channel load is above threshold before "
-"starting to kick clients"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:655
-msgid "Minimum channel load (%) before kicking clients"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:665
-msgid ""
-"Minimum number of connected clients before kicking based on channel load"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:553
-msgid ""
-"Minimum number of stations delta between APs before load balancing policy is "
-"active"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:558
-msgid ""
-"Minimum number of stations delta between bands before band steering policy "
-"is active"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:642
-msgid "Minimum signal strength difference until AP steering policy is active"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:604
-msgid ""
-"Minimum signal-to-noise ratio or signal level (dBm) before attempting to "
-"trigger client scans for roam"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:627
-msgid ""
-"Minimum signal-to-noise ratio or signal level (dBm) before attempting to "
-"trigger forced client roaming"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:579
-msgid ""
-"Minimum signal-to-noise ratio or signal level (dBm) to allow connections"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:584
-msgid "Minimum signal-to-noise ratio or signal level (dBm) to remain connected"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:622
-msgid "Minimum time (ms) between client roaming scan trigger attempts"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:632
-msgid "Minimum time (ms) between client roaming trigger attempts"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:296
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:317
-msgctxt "Number of associated clients in usteer overview"
-msgid "N"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:495
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1007
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4774
 msgid "Network"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:513
-msgid "Network packet info"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:91
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:284
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:308
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:324
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:432
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:437
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:442
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:448
-msgid "No data"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:695
-msgid "Node up script"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:297
-msgctxt "Channel noise in usteer overview"
-msgid "Noise"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:568
-msgid "Number of remote update intervals after which a remote-node is deleted"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:576
-msgid "Probe steering"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:671
-msgid "Reason code on client kick based on channel load."
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:748
-msgid "Reassociation delay"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:63
-msgid "Refresh page to get new mac addresses to show up"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:273
-msgid "Remote hosts"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:568
-msgid "Remote node timeout"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:563
-msgid "Remote update interval"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:125
-msgid "Reserved"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:615
-msgid ""
-"Retry scanning when roam_scan_tries is exceeded after this timeout (in ms)."
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:637
-msgid "Roam kick delay"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:599
-msgid "Roam process timeout"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:604
-msgid "Roam scan SNR"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:622
-msgid "Roam scan interval"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:614
-msgid "Roam scan timeout"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:609
-msgid "Roam scan tries"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:300
-msgctxt "Roam source in usteer overview"
-msgid "Roam src"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:301
-msgctxt "Roam target in usteer overview"
-msgid "Roam tgt"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:627
-msgid "Roam trigger SNR"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:632
-msgid "Roam trigger interval"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:758
-msgid ""
-"SNR difference that the signal must be better compared to signal was on "
-"connection to node."
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:83
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:294
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:314
-msgid "SSID"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:715
-msgid "SSID list"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:695
-msgid "Script to run after bringing up a node"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:337
-msgid "See <a %s>documentation</a>"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:741
-msgid "See option above for a list of numberical values"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:548
-msgid "Seen policy timeout"
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:689
-msgid "Setting the interval to 0 disables link-measurements."
-msgstr ""
-
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:333
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:482
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1008
 msgid "Settings"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:86
-msgctxt "Signal strength reported by wireless station in usteer overview"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1011
+msgid "Usteer Pro sections"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1055
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3334
+msgid "Loading…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1057
+msgid "Daemon online"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1059
+msgid "Daemon unreachable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1061
+msgid "API mismatch"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1063
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3127
+msgid "Daemon status unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1065
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3123
+msgid "Monitor-only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1065
+msgid "All steering is disabled while monitor_only is active"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1068
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2703
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3101
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3105
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3107
+#: htdocs/luci-static/resources/view/usteer/helpers.js:519
+msgid "Custom settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1068
+#, javascript-format
+msgid "Profile: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1070
+#, javascript-format
+msgid "Updated %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1092
+msgid "Loading usteer-pro status and configuration…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1237
+msgid "get_schema returned a malformed schema (options array missing)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1254
+msgid "get_config returned a malformed configuration."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1273
+msgid "get_status returned malformed data."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1415
+msgid "Remote AP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1420
+msgid "Local AP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1483
+#, javascript-format
+msgid "Mode: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1485
+#, javascript-format
+msgid "HT mode: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1487
+#, javascript-format
+msgid "Generation: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1489
+#, javascript-format
+msgid "Streams: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1491
+#, javascript-format
+msgid "Width: %s MHz"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1493
+#, javascript-format
+msgid "Capabilities: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1495
+msgid "Capabilities not verified"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1593
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4225
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4251
+msgid "Unknown band"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1807
+msgid "The monitor_only setting is enabled, so steering is intentionally disabled."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1808
+msgid "Disable monitor_only in Settings and apply a normal profile when you want steering to run."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1812
+msgid "A wireless control interface or the required 802.11 capability is unavailable for one or more radios or clients."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1813
+msgid "Check that the wireless interfaces and hostapd/wpa_supplicant control sockets are present and that the driver exposes the needed capability. Steering methods that need the missing capability stay unavailable."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1817
+msgid "Some remote APs, peers or client topology information could not be discovered or exchanged."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1818
+msgid "Verify that peer addresses are reachable on the management network, that interfaces are up, and refresh this page. Local steering can continue without remote peers."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1822
+msgid "The LuCI app and the running usteer-pro daemon do not fully agree on the available API, schema or configuration."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1823
+msgid "Update usteer-pro and luci-app-usteer-pro together, then refresh. Options shown from the daemon schema remain editable when available."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1827
+msgid "The kernel or wireless driver did not expose a capability expected by usteer-pro."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1828
+msgid "Check driver and firmware support for this radio and update OpenWrt or the wireless driver if needed."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1832
+msgid "The UCI configuration for usteer-pro could not be read or written completely."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1833
+msgid "Check permissions on /etc/config/usteer-pro and the LuCI ACL, then refresh."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1836
+msgid "The daemon or LuCI reported a condition that may limit monitoring or steering."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1837
+msgid "Review the message, check the daemon and wireless state, then refresh. Details are also available from the daemon log."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1867
+msgid "The daemon reported a warning."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1890
+msgid "Cannot reach the usteer-pro daemon on ubus."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1891
+msgid "The usteer-pro ubus object is not registered, which usually means the daemon is stopped, crashed or failed to start."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1892
+msgid "Start or restart the usteer-pro service from System → Startup (or the command line), then refresh this page. When no daemon is running, configuration in Settings cannot be applied."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1894
+#, javascript-format
+msgid "Unable to read daemon status: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1898
+#, javascript-format
+msgid "The daemon schema is unavailable or invalid: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1901
+#, javascript-format
+msgid "Daemon schema version %s differs from the supported version 1. Some options or profiles may be interpreted differently."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1904
+#, javascript-format
+msgid "Schema mismatch: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1905
+msgid "The daemon schema contains options or fields this app cannot map completely to LuCI controls or UCI sections."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1906
+msgid "Update usteer-pro and luci-app-usteer-pro together. Options that could be rendered are still shown; unmapped values are displayed read-only or remain in UCI untouched."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1915
+#, javascript-format
+msgid "Schema options with unsupported types are present: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1920
+#, javascript-format
+msgid "Unable to read daemon configuration: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1922
+#, javascript-format
+msgid "Unable to read /etc/config/usteer-pro: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1923
+msgid "The UCI configuration file may be missing, unreadable or the ACL may not grant read access."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1924
+msgid "Check that /etc/config/usteer-pro exists and that the LuCI ACL allows uci read access for the usteer-pro config, then refresh."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1931
+#, javascript-format
+msgid "The %s method failed: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1937
+msgid "Client diagnostics are not available from the daemon, so the Clients detail drawer shows only summary data from get_clients."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1938
+msgid "Update usteer-pro and luci-app-usteer-pro together so the get_client_info method is available. Monitoring of clients and per-MAC override configuration still work."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1944
+#, javascript-format
+msgid "get_config returned options that are not in the daemon schema: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1950
+#, javascript-format
+msgid "get_config did not report values for schema options: %s. Schema defaults are shown for those options."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1962
+#, javascript-format
+msgid "Saved UCI configuration differs from the running daemon configuration for: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1963
+msgid "Options were written to /etc/config/usteer-pro but the running daemon has not loaded them yet, or the file was changed outside this page."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1964
+msgid "Use Save & Apply in Settings, or reload the usteer-pro service, then refresh. The values shown in this page follow the saved UCI file."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1967
+#, javascript-format
+msgid "Refreshing data failed: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:1995
+msgid "get_client_info is unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2079
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2772
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2853
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3018
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3037
+msgid "Configuration error"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2087
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4916
+msgid "Action failed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2103
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2744
+msgid "Cancel"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2125
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2744
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3698
+msgid "Close"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2202
+#: htdocs/luci-static/resources/view/usteer/helpers.js:472
+msgid "Mode must be auto, never or sticky."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2204
+#: htdocs/luci-static/resources/view/usteer/helpers.js:474
+msgid "Preferred method is invalid."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2206
+#: htdocs/luci-static/resources/view/usteer/helpers.js:476
+msgid "Forbidden method is invalid."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2209
+msgid "Aggressiveness must be 0 to 4 or inherit."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2236
+msgid "Override not saved"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2251
+msgid "Override saved"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2252
+#, javascript-format
+msgid "mac_override for %s was written to /etc/config/usteer-pro and applied."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2266
+msgid "No stored override"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2266
+msgid "There is no UCI mac_override section for this client to remove."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2270
+#, javascript-format
+msgid "Remove the stored UCI override for %s?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2271
+#, javascript-format
+msgid "Removes %s mac_override section(s) from /etc/config/usteer-pro and applies the change. The client returns to the daemon defaults or the next matching configuration."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2274
+msgid "Monitor-only mode is active; steering remains disabled after this removal."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2276
+msgid "Remove override?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2278
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3949
+msgid "Remove override"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2285
+msgid "Override removed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2286
+#, javascript-format
+msgid "Removed the stored mac_override for %s from /etc/config/usteer-pro and applied the change."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2381
+msgid "This role was suggested as a guess by detection and has not been applied automatically."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2386
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2460
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2589
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3737
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4461
+msgid "AP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2386
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3249
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4087
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4218
+msgid "Unknown AP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2387
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3250
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3718
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3739
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4224
+msgid "Radio"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2387
+msgid "Unknown radio"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2388
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4171
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4174
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4228
+msgid "Role"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2389
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4159
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4162
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4227
+msgid "AP class"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2389
+msgid "(new class)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2389
+msgid "(existing class)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2390
+msgid "Suggested because"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2394
+#, javascript-format
+msgid "Class %s already exists. Its role, protected and fallback_only fields will be updated; other class fields stay unchanged."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2396
+#, javascript-format
+msgid "This class is currently mapped to %s radios. Changing its role affects every radio assigned to it."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2398
+msgid "A new ap_class section and an ap_class_radio mapping will be written explicitly to /etc/config/usteer-pro."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2401
+#, javascript-format
+msgid "UCI writes: ap_class name=%s role=%s protected=%s fallback_only=%s; ap_class_radio radio=%s ap_class=%s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2404
+msgid "Apply role change?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2406
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2571
+msgid "Apply role"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2416
+msgid "Cannot assign AP class"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2416
+msgid "This radio group has no interface name, so an ap_class_radio mapping cannot be written. Refresh and retry when local_info or remote_info reports the radio interface."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2455
+msgid "No changes"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2455
+msgid "The radio already uses this class assignment and role."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2459
+msgid "Role applied"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2460
+#, javascript-format
+msgid "Wrote ap_class and ap_class_radio for %s on radio %s to /etc/config/usteer-pro and applied the change."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2469
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4088
+msgid "No reason was supplied by the daemon; this is only a hint from detected radio data."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2471
+msgid "Apply role guess?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2474
+msgid "Apply guessed role"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2531
+msgid "Select a valid role."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2536
+msgid "This radio group has no interface name. Refresh when the daemon reports the radio interface before writing a class mapping."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2544
+msgid "Enter a class name using letters, digits, dot, underscore or hyphen."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2549
+msgid "An AP class with that name already exists."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2557
+msgid "The selected AP class no longer exists. Refresh and choose again."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2564
+msgid "Manual class/role edit for this radio. Confirming writes explicit ap_class and ap_class_radio UCI values."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2566
+msgid "The class is shared: its role and flags change for every radio mapped to it."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2568
+msgid "Confirm non-normal role?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2583
+msgid "No stored mapping"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2583
+msgid "This radio has no explicit ap_class_radio section to remove."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2587
+msgid "Return radio to automatic?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2589
+#, javascript-format
+msgid "Remove the explicit ap_class_radio mapping for radio %s on %s?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2590
+msgid "Only the radio-to-class mapping is removed. The referenced ap_class definition and all other radios are left unchanged. Automatic role detection resumes for this radio."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2592
+msgid "Remove mapping"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2597
+msgid "Radio mapping removed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2598
+#, javascript-format
+msgid "Removed ap_class_radio for radio %s and applied the change."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2643
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4803
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4808
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4896
+#: htdocs/luci-static/resources/view/usteer/helpers.js:385
+msgid "Enabled"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2643
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3123
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4803
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4808
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4896
+#: htdocs/luci-static/resources/view/usteer/helpers.js:385
+msgid "Disabled"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2650
+#: htdocs/luci-static/resources/view/usteer/helpers.js:391
+msgid "(empty)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2655
+#: htdocs/luci-static/resources/view/usteer/helpers.js:393
+#: htdocs/luci-static/resources/view/usteer/helpers.js:394
+msgid "(not set)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2659
+#, javascript-format
+msgid "%s section(s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2666
+#: htdocs/luci-static/resources/view/usteer/helpers.js:534
+msgid "Option is not present in the daemon schema."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2668
+#: htdocs/luci-static/resources/view/usteer/helpers.js:550
+msgid "Section options are not changed by profiles."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2670
+#: htdocs/luci-static/resources/view/usteer/helpers.js:560
+#, javascript-format
+msgid "Profile value is invalid: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2678
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2810
+msgid "Schema unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2678
+msgid "Profiles require the daemon get_schema method."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2683
+msgid "Profile unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2683
+#, javascript-format
+msgid "The daemon schema does not define profile %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2700
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4529
+msgid "No description supplied by the daemon for this profile."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2702
+#, javascript-format
+msgid "Current: %s → Profile: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2706
+msgid "You have unsaved Settings edits. Applying this profile will clear those drafts; they will not be saved."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2708
+msgid "Monitor-only is currently active. This profile sets monitor_only to disabled; after applying, steering can become active."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2710
+msgid "This profile enables monitor_only; all steering actions will be disabled after applying."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2711
+msgid "Changes to write"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2713
+msgid "No writable option changes: the current values already match this profile."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2717
+msgid "Option"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2718
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4536
+msgid "Current"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2719
+msgid "Profile value"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2731
+msgid "Skipped or unavailable profile values"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2734
+#, javascript-format
+msgid "(value: %s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2739
+#, javascript-format
+msgid "These options differ from schema defaults but are not part of this profile, so they are left unchanged and the result may remain Custom settings: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2742
+msgid "Applying writes explicit UCI options for the changed fields above to the global section of /etc/config/usteer-pro. Other network, interface, SSID, syslog/logging, class and per-MAC override settings are not changed. There is no hidden runtime overlay."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2754
+msgid "Apply profile"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2756
+#, javascript-format
+msgid "Preview profile: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2777
+msgid "Profile applied"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2778
+#, javascript-format
+msgid "Profile \"%s\" was written to /etc/config/usteer-pro and applied."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2810
+msgid "Resetting defaults requires the daemon get_schema method."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2815
+msgid "Already at automatic defaults"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2816
+msgid "No resettable steering options differ from their schema defaults."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2821
+#, javascript-format
+msgid "Reset %s steering option(s) to their automatic schema defaults?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2822
+msgid "This writes explicit default values (or removes options whose default is empty) in /etc/config/usteer-pro and applies them."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2828
+msgid "Preserved by this reset: general/network/interface/SSID/hostname settings, syslog/logging and event-log settings, monitor-only safety, per-client overrides and aggressiveness lists, and all AP class/radio section assignments. Only the options listed above are changed."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2829
+msgid "No hidden runtime overlay is used; these explicit values replace previous manual edits for the listed options."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2832
+msgid "Unsaved Settings edits will be cleared when resetting."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2834
+msgid "Reset to automatic defaults?"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2836
+msgid "Reset to defaults"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2857
+msgid "Automatic defaults restored"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2858
+#, javascript-format
+msgid "Reset %s steering option(s) to schema defaults and applied the change. Preserved network, SSID, syslog/logging, safety and override settings."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2889
+#: htdocs/luci-static/resources/view/usteer/helpers.js:426
+#: htdocs/luci-static/resources/view/usteer/helpers.js:429
+msgid "Enter a whole number."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2943
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4758
+msgid "Changed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2943
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4537
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4758
+msgid "Default"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2964
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2968
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2995
+msgid "Cannot save settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2964
+msgid "The daemon schema is unavailable, so values cannot be validated."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2968
+msgid "The UCI configuration /etc/config/usteer-pro could not be read."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:2990
+msgid "Fix the validation errors below before saving:"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3010
+msgid "No changes to save"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3010
+msgid "The edited options already match the saved configuration."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3032
+msgid "Settings saved"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3033
+#, javascript-format
+msgid "Wrote %s option(s) explicitly to /etc/config/usteer-pro. Use Save & Apply to activate the daemon configuration."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3101
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3719
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3751
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3993
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4307
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4376
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4395
+msgid "Unknown"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3104
+msgid "Current profile"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3107
+#, javascript-format
+msgid "Daemon reports profile: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3109
+msgid "Current effective UCI/configuration differs from the daemon profiles. Manual edits are shown as Custom settings."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3110
+msgid "Current configuration matches the selected profile. Manual edits later will show as Custom settings."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3112
+msgid "Open Settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3114
+msgid "Review network"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3120
+msgid "Daemon"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3120
+msgid "Online"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3121
+msgid "Version"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3122
+msgid "Uptime"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3123
+msgid "Enabled — steering disabled"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3124
+msgid "Last refreshed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3129
+msgid "The usteer-pro ubus object is not registered. The daemon may be stopped or failed to start."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3130
+#, javascript-format
+msgid "Unable to read status from usteer-pro: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3130
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3490
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3709
+msgid "unknown error"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3131
+msgid "Check the usteer-pro service, then refresh. Configuration and diagnostics that do not need status remain available."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3142
+msgid "Daemon capabilities"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3146
+msgid "APs/nodes"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3148
+msgid "Inspect APs"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3151
+msgid "Radios"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3153
+msgid "Inspect radios"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3156
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4276
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4280
+msgid "Peers"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3158
+msgid "Inspect peers"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3163
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3168
+msgid "Open clients"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3166
+msgid "Connected clients"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3172
+msgid "Daemon health and status"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3177
+msgid "Monitor-only mode is active."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3179
+msgid "All steering, roaming and kick actions are disabled by the daemon. Overrides and settings can be reviewed or saved, but they cannot cause steering while monitor_only is active."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3197
+msgid "No daemon or UI mismatch warnings are currently reported."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3209
+msgid "reported by daemon"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3211
+msgid "Message:"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3211
+msgid "No message supplied."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3212
+msgid "Cause:"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3213
+msgid "Resolution:"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3218
+msgid "Warnings and setup checks"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3219
+#, javascript-format
+msgid "%s warning(s) need attention; each lists its cause and resolution."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3235
+msgid "Detection is non-blocking and never applies role changes automatically. Review detected radios and peers below; role guesses for edge, directional or last_resort are clearly marked and require individual confirmation."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3238
+#, javascript-format
+msgid "Detected: %s radio group(s), %s local BSS entr(ies), %s remote BSS entr(ies), %s peer(s). Unclassified radio groups: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3241
+msgid "Radio/AP/peer detection views (local_info, remote_info, remote_hosts) are unavailable from the daemon; no role guesses can be offered."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3244
+#, javascript-format
+msgid "Role guesses to review (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3246
+msgid "The daemon did not supply a reason; this is only a guess from detected radio data."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3250
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4739
+msgid "unknown"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3252
+#, javascript-format
+msgid "Guess: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3252
+msgid "Suggested role, not applied automatically"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3254
+msgid "Reason:"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3255
+msgid "Applying writes explicit documented UCI ap_class and ap_class_radio values after confirmation. Rejecting only hides this guess for the current page session."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3261
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4095
+msgid "Apply guess…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3267
+msgid "Reject"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3273
+#, javascript-format
+msgid "%s radio group(s) have no AP class assignment yet. Review them in Network; no non-normal guess is currently offered."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3274
+msgid "No non-normal role guesses are currently offered. Review AP classes and roles in Network."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3276
+msgid "Review networks and AP classes"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3278
+msgid "Setup review"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3291
+msgid "Event history retention is reported by the daemon as persistent across restarts; this page never persists event history itself."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3292
+msgid "Event history is an in-memory ring buffer and clears when the daemon restarts. It is not persisted, and older events may be dropped by the daemon."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3295
+msgid "Client MAC"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3303
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3363
+msgid "Action"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3306
+msgid "Any action"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3310
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3362
+msgid "Severity"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3312
+msgid "Any severity"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3320
+msgid "Limit"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3334
+msgid "Apply filters"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3343
+msgid "Clear filters"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3346
+msgid "Filter recent events"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3350
+msgid "Events unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3350
+#, javascript-format
+msgid "get_events failed: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3350
+msgid "Refresh or fix the daemon/API mismatch."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3353
+#, javascript-format
+msgid "The daemon reported %s dropped event(s) from the bounded ring buffer."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3355
+msgid "No events match the current filters."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3359
+#, javascript-format
+msgid "Showing %s most recent event(s); newest first as returned by the daemon."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3361
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3810
+msgid "Time"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3364
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3775
+msgid "Reason"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3365
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3500
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4416
+msgid "Client"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3366
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3720
+msgid "BSSID"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3367
+msgid "Node/AP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3368
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3812
+msgid "Target"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3369
+msgid "Detail"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3391
+msgid "Loading events…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3393
+msgid "Events are read-only steering decisions, attempts and reasons reported by the daemon; this page cannot trigger events or steering actions."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3395
+msgid "Recent events"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3490
+msgid "Clients unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3490
+#, javascript-format
+msgid "get_clients failed: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3490
+msgid "Refresh or update the daemon/API mismatch."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3493
+msgid "No clients have been observed by the daemon yet."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3495
+msgid "No clients match the current filters."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3498
+#, javascript-format
+msgid "Showing %s of %s client(s)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3501
+msgid "Connection / AP"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3502
+msgid "Radio / band"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3503
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3724
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3742
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4422
 msgid "Signal"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:642
-msgid "Signal diff threshold"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3504
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3769
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3997
+msgid "Capabilities"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:512
-msgid "Some debug"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3505
+msgid "Override / state"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:523
-msgid "Sta block timeout"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3506
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3557
+msgid "Details"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:480
-msgid "Status"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3513
+#, javascript-format
+msgid "Override: %s"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:594
-msgid "Steer reject timeout"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3513
+#, javascript-format
+msgid "Per-MAC override from %s"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:335
-msgid "The first four options below are mandatory."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3513
+msgid "UCI"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:495
-msgid "The network interface for inter-AP communication"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3513
+msgid "effective config"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:26
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:179
-msgid "This AP"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3513
+msgid "daemon client info"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:599
-msgid ""
-"Timeout (in ms) after which a association following a disassociation is not "
-"seen as a roam"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3515
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4019
+msgid "No override"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:637
-msgid ""
-"Timeout (ms) for client roam requests. usteer will kick the client after "
-"this times out."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3541
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3716
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3743
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4010
+msgid "Connected"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:594
-msgid ""
-"Timeout (ms) for which a client will not be steered after rejecting a BSS-"
-"transition-request"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3541
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3716
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4011
+msgid "Not connected"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:749
-msgid ""
-"Timeout (s in \"1024ms\") a station is requested to avoid reassociation "
-"after bss transition"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3546
+msgid "Band unknown"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:589
-msgid "Timeout after which a station with SNR < min_SNR will be kicked"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3555
+#, javascript-format
+msgid "Open details for %s"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:460
-msgid "To start it running try %s"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3690
+msgid "Client details"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:166
-msgid "Unknown AKM"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3696
+msgid "Close client details"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:161
-msgid "Unrecognized cipher code"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3703
+msgid "Monitor-only mode is active. No steering actions are sent for any client. Per-MAC overrides are stored in UCI but have no steering effect until monitor_only is disabled."
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:504
-msgid "Use IPv6 for remote exchange"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3705
+msgid "Loading client diagnostics from get_client_info…"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:122
-msgid "Use group cipher"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3708
+msgid "get_client_info is unavailable from the daemon or did not accept the request. Showing the summary from get_clients instead; detailed diagnostics may be incomplete."
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:457
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:465
-#: applications/luci-app-usteer/root/usr/share/luci/menu.d/luci-app-usteer.json:3
-msgid "Usteer"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3709
+#, javascript-format
+msgid "get_client_info failed (%s). Showing the summary from get_clients instead."
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:458
-msgid "Usteer is not running. Make sure it is installed and running."
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3713
+msgid "No get_clients summary was found for this MAC. Only data returned by get_client_info is shown."
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:511
-msgid "Verbose"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3716
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4007
+msgid "Connection"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:501
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:504
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:573
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:576
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:652
-msgid "default false"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3717
+msgid "AP/node"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:497
-msgid "default true"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3719
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3741
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3987
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4421
+msgid "Band"
 msgstr ""
 
-#: applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js:715
-msgid "empty means all"
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3721
+msgid "Interface / SSID"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3722
+msgid "Frequency"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3725
+msgid "Hostname"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3726
+msgid "MAC address"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3728
+msgid "Current connection"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3733
+msgid "No AP/BSS sightings are reported for this client."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3738
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4417
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4460
+msgid "Source"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3740
+msgid "Interface / BSSID"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3748
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4147
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4439
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4472
+msgid "Remote"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3748
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4147
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4439
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4472
+msgid "Local"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3758
+msgid "Current and seen AP / BSS / band / signal"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3762
+msgid "Protocol capabilities were not reported by the daemon for this client."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3774
+msgid "State"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3778
+msgid "No active steering state or reason is reported for this client."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3786
+msgid "Monitor-only is active, so steering state stays passive and no actions are sent."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3787
+msgid "Steering state and reason"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3806
+msgid "No recent steering attempts are reported for this client."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3811
+msgid "Method / action"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3813
+msgid "Outcome"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3814
+msgid "Reason / detail"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3835
+msgid "No outcome summary is reported for this client."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3837
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3842
+msgid "Outcomes"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3845
+#, javascript-format
+msgid "Outcomes: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3847
+msgid "Cooldown:"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3848
+msgid "No cooldown reported."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3849
+msgid "Recent attempts, outcomes and cooldown"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3853
+msgid "Stored UCI mac_override"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3854
+msgid "Reported in effective get_config"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3855
+msgid "Reported by daemon client info"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3856
+msgid "No override (automatic defaults)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3861
+msgid "Override source:"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3866
+#, javascript-format
+msgid "Multiple mac_override sections exist for this MAC (%s). Saving updates the first section; removing deletes all matching sections."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3869
+msgid "Monitor-only effect: overrides are persisted to UCI, but no steering or kick action occurs for this client while monitor_only is active. The override takes effect only after monitor-only is disabled."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3872
+msgid "Overrides change steering policy in the daemon. This page never sends manual roam, steer or kick actions."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3901
+msgid "Mode"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3905
+msgid "Preferred method"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3909
+msgid "Forbidden method"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3913
+msgid "Aggressiveness (0–4)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3918
+msgid "Auto: normal steering policy applies, bounded by the preferred/forbidden methods and aggressiveness above."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3919
+msgid "Never: this client is never selected for steering; no steer, roam or kick action is attempted."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3920
+msgid "Sticky: prefer keeping this client on its current AP/band; steering away is avoided when possible."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3929
+msgid "No explicit mac_override UCI section exists yet. Saving creates one explicitly."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3935
+msgid "Save override"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3941
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4189
+msgid "Reset form"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3947
+msgid "Remove the stored UCI mac_override section"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3947
+msgid "No stored UCI override to remove"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3951
+msgid "Per-MAC override"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3975
+msgid "Filter clients"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3977
+msgid "Search"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3983
+msgid "MAC, hostname, AP, radio, BSSID, band"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3989
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4303
+msgid "All bands"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:3999
+msgid "All capabilities"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4000
+msgid "802.11k supported"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4001
+msgid "802.11v supported"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4002
+msgid "MBO supported"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4003
+msgid "No 802.11k/v/MBO supported"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4009
+msgid "All clients"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4015
+msgid "Override"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4017
+msgid "All overrides"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4018
+msgid "Has override"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4025
+msgid "Observed clients from get_clients. Select a client to inspect get_client_info diagnostics and edit a per-MAC UCI override. This page never triggers manual steering."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4039
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4510
+msgid "UCI configuration unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4040
+msgid "The app could not read /etc/config/usteer-pro through the UCI RPC API. Class/radio edits are disabled until UCI access is restored."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4041
+msgid "Review the ACL for luci-app-usteer-pro (uci access to config usteer-pro) and refresh this page. Detected data from the daemon is still shown below when available."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4061
+msgid "Radios are grouped from local_info and remote_info and paired with explicit UCI ap_class / ap_class_radio configuration. Values without daemon data are shown as not reported, never estimated."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4063
+#, javascript-format
+msgid "Local radios: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4064
+#, javascript-format
+msgid "Remote radios: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4065
+#, javascript-format
+msgid "UCI ap_class sections: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4066
+#, javascript-format
+msgid "UCI ap_class_radio mappings: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4069
+msgid "Role writes are explicit: New or changed classes write ap_class; radio assignments write ap_class_radio. Edge, directional and last_resort roles always require confirmation. Normal may be written directly. No role is changed silently."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4072
+msgid "Network radios and AP classes"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4084
+#, javascript-format
+msgid "Role guess (not applied): %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4085
+msgid "Guess"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4085
+msgid "Derived from detected radio/AP/peer data; this is not a daemon recommendation and is never applied automatically."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4087
+#, javascript-format
+msgid "%s — radio %s (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4087
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4218
+msgid "unknown radio"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4087
+msgid "local"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4087
+msgid "remote"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4089
+msgid "Applying this guess opens a confirmation and writes explicit ap_class and ap_class_radio UCI values."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4100
+msgid "Reject guess"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4105
+msgid "Setup and review"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4107
+msgid "Non-normal roles suggested from detected radios are shown as guesses for individual review. Rejecting a guess hides it for this session only. Nothing is written until you confirm Apply guess."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4108
+msgid "No non-normal role guesses are pending for detected radios."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4117
+msgid "No radios were reported by local_info or remote_info."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4119
+#, javascript-format
+msgid "remote_info is unavailable: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4121
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4126
+msgid "AP radios"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4128
+msgid "Each card is one AP radio grouped from local or remote info. Hardware capability, load and capacity values are text from the daemon where available; unavailable values are marked as not reported."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4144
+msgid "missing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4145
+msgid "New AP class…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4150
+#, javascript-format
+msgid "Class: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4150
+msgid "unassigned"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4151
+#, javascript-format
+msgid "Role: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4151
+msgid "Normal (automatic)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4152
+#, javascript-format
+msgid "Tier: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4153
+msgid "Protected"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4154
+msgid "Fallback only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4157
+msgid "Class and role (explicit UCI)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4165
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4168
+msgid "New class name"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4178
+msgid "New classes write role, tier/protected/fallback defaults per role to ap_class. Radio mapping writes ap_class_radio. Normal roles apply directly; edge, directional and last_resort roles require confirmation."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4184
+msgid "Apply class and role"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4194
+msgid "Return radio to automatic…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4200
+msgid "Unknown interface"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4204
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4211
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4222
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4223
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4224
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4289
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4290
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4291
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4440
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4441
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4443
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4474
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4478
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4482
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4488
+msgid "—"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4222
+msgid "AP name"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4223
+msgid "AP address"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4225
+msgid "Bands"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4226
+msgid "Hardware capabilities"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4227
+msgid "Unassigned"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4229
+msgid "Tier"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4231
+msgid "Capacity / load"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4232
+msgid "Capacity weight"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4233
+msgid "Signal offset"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4237
+msgid "Interface / BSS"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4238
+msgid "SSID / BSSID"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4239
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4464
+msgid "Band / channel"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4241
+msgid "Load / capacity"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4242
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4467
+msgid "Class / role"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4254
+#, javascript-format
+msgid "channel %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4263
+#, javascript-format
+msgid "load %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4265
+msgid "channel use %s%"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4267
+#, javascript-format
+msgid "max %s clients"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4277
+msgid "No peers were reported by remote_hosts or remote_info."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4283
+msgid "Peer name"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4284
+msgid "Address"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4285
+msgid "Identifier"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4310
+msgid "Hearing map"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4312
+msgid "Client sightings from get_clients and local/remote BSS entries from local_info and remote_info. This is a searchable table, not a topology graph."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4317
+msgid "Search MAC, hostname, AP, BSSID, SSID, interface…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4317
+msgid "Search hearing map"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4319
+msgid "Local and remote"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4320
+msgid "Local only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4321
+msgid "Remote only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4325
+msgid "Hearing source"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4327
+msgid "Sightings and BSS"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4328
+msgid "Client sightings only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4329
+msgid "BSS entries only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4333
+msgid "Hearing entry type"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4337
+msgid "Hearing band"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4410
+#, javascript-format
+msgid "Client sightings (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4412
+msgid "No client sightings match the current filters."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4418
+msgid "AP / node"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4419
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4462
+msgid "Radio / interface"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4420
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4463
+msgid "BSSID / SSID"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4454
+#, javascript-format
+msgid "BSS entries (%s)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4456
+msgid "No BSS entries match the current filters."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4466
+msgid "Load"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4502
+msgid "Daemon schema unavailable"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4503
+#, javascript-format
+msgid "The daemon get_schema method is unavailable or returned an invalid schema: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4503
+msgid "no details"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4504
+msgid "Update or restart usteer-pro so get_schema is exposed. Settings and profile pickers require the schema so every option, default and range can be validated without inventing values."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4511
+msgid "Could not read /etc/config/usteer-pro through the UCI RPC API. Saving, applying profiles and resetting defaults are disabled to avoid writing blind."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4512
+msgid "Check the luci-app-usteer-pro ACL (uci config usteer-pro read/write) and refresh this page."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4537
+msgid "Default automatic profile"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4547
+msgid "Preview changes…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4553
+msgid "Choose an intent-level profile from the daemon schema. Preview lists the changed options, skipped/unavailable values and scope, then writes explicit option values to UCI when you confirm. Profiles never install a hidden overlay."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4555
+msgid "Current profile: Custom settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4555
+#, javascript-format
+msgid "Current profile: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4557
+msgid "The current /etc/config/usteer-pro values diverge from every advertised profile. Preview a profile to see exact changes, or adjust Advanced options below. Applying a profile only writes its own changed options; unrelated options stay as they are and may keep the result Custom."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4558
+msgid "The current /etc/config/usteer-pro values match this profile. Previewing another profile shows exact UCI option changes before anything is written."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4561
+msgid "The daemon schema advertises no profiles. Advanced options remain available below."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4574
+msgid "Steering profile"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4594
+msgid "Advanced options"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4596
+#, javascript-format
+msgid "%s options"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4597
+#, javascript-format
+msgid "%s changed from default"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4597
+msgid "All defaults"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4601
+msgid "Every option from daemon get_schema is rendered here with its description, type, default/recommended value, unit or range and validation. Advanced is collapsed by default. Edits are drafts until Save; refreshing the page discards them. Unknown schema options or types are surfaced as warnings and remain visible."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4611
+msgid "Hide advanced options"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4611
+msgid "Show advanced options"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4615
+msgid "Advanced options are hidden. Use “Show advanced options” to search, filter and edit every daemon schema option."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4624
+msgid "All groups"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4631
+msgid "Search option name, group, description or type…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4631
+msgid "Search advanced options"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4635
+msgid "Filter by option group"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4646
+msgid "Only options changed from default"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4695
+msgid "No options match the current search or filters."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4695
+msgid "The daemon schema defines no options."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4716
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4743
+msgid "Advanced"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4741
+#, javascript-format
+msgid "Type: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4742
+#, javascript-format
+msgid "Group: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4743
+msgid "General"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4746
+#, javascript-format
+msgid "Unit: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4748
+#, javascript-format
+msgid "Range: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4750
+msgid "Section data is edited in dedicated views; defaults come from the daemon schema."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4751
+#, javascript-format
+msgid "Default / recommended: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4762
+msgid "No description supplied by the daemon for this option."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4769
+#, javascript-format
+msgid "Schema mismatch: section option %s has no dedicated editor mapping in this app. Its value is shown read-only so it is not hidden."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4772
+#, javascript-format
+msgid "Value: %s. Edit these entries in the %s view; the schema-defined fields are %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4780
+msgid "Open Clients overrides"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4780
+msgid "Open Network class and radio editor"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4788
+#, javascript-format
+msgid "Unsupported schema type \"%s\": this option is shown read-only so its value is not changed by accident."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4813
+msgid "not in schema values"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4827
+msgid "One value per line"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4855
+msgid "Reset to default"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4920
+msgid "Apply and reset"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4922
+msgid "Drafts stay in this page until you save. Save writes explicit UCI options to the global section of /etc/config/usteer-pro without touching unrelated network, interface, SSID, syslog/logging, class or per-MAC override sections. Save & Apply also asks LuCI to apply the configuration."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4924
+#, javascript-format
+msgid "Unsaved drafts: %s%s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4924
+#, javascript-format
+msgid " (%s with validation errors)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4925
+msgid "No unsaved Settings drafts."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4932
+msgid "Save"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4938
+msgid "Save & Apply"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4944
+msgid "Reset unsaved edits"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4950
+msgid "Reset to automatic defaults…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/usteer.js:4953
+msgid "Reset to automatic defaults asks for confirmation, lists each affected option, and preserves general/network/interface/SSID/hostname, syslog/logging/event-log, monitor-only safety, per-client override and AP class/radio settings."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:65
+msgid "Balanced (default)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:66
+msgid "Temporary / mixed venue"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:67
+msgid "High density"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:68
+msgid "Legacy / IoT friendly"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:69
+msgid "Monitor only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:190
+#, javascript-format
+msgid "Schema option at index %s is missing a usable name and cannot be edited."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:195
+#, javascript-format
+msgid "Option %s uses unknown type \"%s\"; it is shown read-only as text."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:197
+#, javascript-format
+msgid "Section option %s has no documented UCI mapping in this app; its value is shown read-only."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:421
+msgid "Must be enabled or disabled."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:431
+msgid "Must be zero or greater."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:435
+#, javascript-format
+msgid "Must be at least %s%s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:437
+#, javascript-format
+msgid "Must be at most %s%s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:442
+msgid "Must be text."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:444
+#, javascript-format
+msgid "Must be at most %s characters."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:449
+msgid "Must be a list."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:452
+msgid "List entries must be non-empty text."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:454
+msgid "List entries cannot contain line breaks."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:460
+msgid "Must be a list of sections."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:465
+msgid "Invalid section entry."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:467
+#, javascript-format
+msgid "Each entry needs a %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:469
+#, javascript-format
+msgid "Role must be one of: %s."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:479
+msgid "Aggressiveness must be 0 to 4."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:493
+#, javascript-format
+msgid "minimum %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:495
+#, javascript-format
+msgid "maximum %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:542
+#, javascript-format
+msgid "Option type \"%s\" is not supported by this app."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:741
+msgid "The daemon does not provide this method (method mismatch or older daemon)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/usteer/helpers.js:742
+msgid "The usteer-pro daemon is not reachable over ubus."
 msgstr ""

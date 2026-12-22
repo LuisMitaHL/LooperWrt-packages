@@ -1,29 +1,29 @@
 {
   "luci-app-usteer-pro": {
-    "description": "Grant UCI access to LuCI app usteer",
+    "description": "Allow LuCI app usteer-pro to read daemon state over ubus and read/write its UCI configuration",
     "read": {
       "ubus": {
         "uci": [ "get" ],
-        "usteer": [ "remote_info","remote_hosts", "local_info", "get_clients"],
-        "luci-rpc": [ "getHostHints" ],
-        "network.rrdns": [ "lookup" ]
+        "usteer-pro": [
+          "get_schema",
+          "get_config",
+          "get_status",
+          "get_events",
+          "local_info",
+          "remote_info",
+          "remote_hosts",
+          "get_clients",
+          "get_client_info",
+          "connected_clients"
+        ]
       },
-      "uci": [
-        "usteer"
-      ],
-	  "file": {
-        "/etc/init.d/usteer": [ "read" ]
-      }
+      "uci": [ "usteer-pro" ]
     },
     "write": {
       "ubus": {
-        "uci": [ "set", "commit"  ]
+        "uci": [ "set", "add", "delete", "order", "apply", "confirm" ]
       },
-      "uci": [ "usteer" ],
-      "file": {
-        "/usr/sbin/hostapd_cli -i * all_sta": [ "exec" ]
-      }
+      "uci": [ "usteer-pro" ]
     }
   }
 }
-

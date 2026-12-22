@@ -1,6 +1,6 @@
 {
 	"admin/network/usteer": {
-		"title": "Usteer",
+		"title": "Usteer Pro",
 		"order": 80,
 		"action": {
 			"type": "view",

@@ -1,12 +1,11 @@
 include $(TOPDIR)/rules.mk
 
 #
-# luci-app-usteer-pro - LuCI web interface for usteer / usteer-pro.
+# luci-app-usteer-pro - LuCI web interface for the usteer-pro daemon.
 #
-# Forked from the stock OpenWrt luci feed (applications/luci-app-usteer) and
-# adapted to the flat looperwrt feed layout: luci.mk is not available here, so
-# the menu.d/acl.d/htdocs files are installed directly. The po/ directory is
-# kept as the translation source for future edits.
+# LuCI app for the usteer-pro daemon. luci.mk is not available in this feed, so
+# menu.d/acl.d/htdocs files are installed directly and the Spanish catalog is
+# compiled with the host po2lmo tool shipped by luci-base/host.
 #
 # HEAD-owned package: PKG_VERSION is the static base that the builder
 # HEAD-stamps at build time.
@@ -19,21 +18,25 @@ PKG_RELEASE:=1
 PKG_LICENSE:=Apache-2.0
 PKG_MAINTAINER:=Ramon Van Gorkom <Ramon00c00@gmail.com>
 
+# po2lmo is shipped by the luci-base host build; it compiles the po/
+# catalog below into a LuCI .lmo file at package install time.
+PKG_BUILD_DEPENDS += luci-base/host
+
 include $(INCLUDE_DIR)/package.mk
 
 define Package/luci-app-usteer-pro
   SECTION:=luci
   CATEGORY:=LuCI
   SUBMENU:=3. Applications
-  TITLE:=LuCI usteer app for js based luci
-  DEPENDS:=+luci-base +rpcd +usteer
+  TITLE:=LuCI usteer-pro app for js based luci
+  DEPENDS:=+luci-base +rpcd +usteer-pro
   CONFLICTS:=luci-app-usteer
   PKGARCH:=all
 endef
 
 define Package/luci-app-usteer-pro/description
-  LuCI status, hearing map and configuration page for the usteer
-  roaming/band-steering daemon (provided by usteer-pro).
+  LuCI status, clients, network/hearing-map and configuration page for the
+  usteer-pro roaming/band-steering daemon.
 endef
 
 define Package/luci-app-usteer-pro/postinst
@@ -62,7 +65,15 @@ define Package/luci-app-usteer-pro/install
 	$(INSTALL_DIR) $(1)/www/luci-static/resources/view/usteer
 	$(INSTALL_DATA) \
 		./htdocs/luci-static/resources/view/usteer/usteer.js \
+		./htdocs/luci-static/resources/view/usteer/helpers.js \
 		$(1)/www/luci-static/resources/view/usteer/
+
+	# LuCI translations: compile po/es/usteer.po into the .lmo catalog the
+	# web UI loads from /usr/lib/lua/luci/i18n.
+	$(INSTALL_DIR) $(1)/usr/lib/lua/luci/i18n
+	$(STAGING_DIR_HOSTPKG)/bin/po2lmo \
+		./po/es/usteer.po \
+		$(1)/usr/lib/lua/luci/i18n/usteer.es.lmo
 endef
 
 $(eval $(call BuildPackage,luci-app-usteer-pro))
