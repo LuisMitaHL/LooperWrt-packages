@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 #
-# luci-app-usteer - LuCI web interface for usteer / usteer-ng.
+# luci-app-usteer - LuCI web interface for usteer / usteer-pro.
 #
 # Copied from the stock OpenWrt luci feed (applications/luci-app-usteer) and
 # adapted to the flat looperwrt feed layout: luci.mk is not available here, so
@@ -35,7 +35,7 @@ endef
 
 define Package/luci-app-usteer/description
   LuCI status, hearing map and configuration page for the usteer
-  roaming/band-steering daemon (provided by usteer-ng).
+  roaming/band-steering daemon (provided by usteer-pro).
 endef
 
 define Package/luci-app-usteer/postinst

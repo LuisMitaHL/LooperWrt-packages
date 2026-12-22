@@ -20,23 +20,23 @@ the package table and the net-snmp rebase procedure — don't duplicate them her
 - HEAD-owned packages (`antilag`, `luci-app-antilag`, `tailscale-route-watchdog`,
   `mwan3-bootfix`, `snmpd-defaults`, `snmpd-librenms`, `dhcpoptinj`,
   `ap-isolation`, `ap-network-defaults`, `pasankalla`, `tailscale-lowmem`,
-  `usteer-ng`, `luci-app-usteer`) carry a static base `PKG_VERSION`; the builder stamps `<base>.<YYYYMMDD>.<epoch>` at build time.
+  `usteer-pro`, `luci-app-usteer`) carry a static base `PKG_VERSION`; the builder stamps `<base>.<YYYYMMDD>.<epoch>` at build time.
   `snmpd-librenms` pins its upstream download in `PKG_SOURCE_VERSION`, never
   in `PKG_VERSION`; `dhcpoptinj` follows the same rule (HTTPS git pin at
   `https://github.com/LuisMitaHL/dhcpoptinj`).
 - `dhcpoptinj`, `ap-isolation`, `antilag`, `luci-app-antilag` and
-  `usteer-ng` pin their sources from upstream git repos (`dhcpoptinj` from
+  `usteer-pro` pin their sources from upstream git repos (`dhcpoptinj` from
   `LuisMitaHL/dhcpoptinj`; `ap-isolation` from
   `LuisMitaHL/openwrt-public-ap-isolation`, whose repo root is the package
   root; `antilag` and `luci-app-antilag` from the same dev repo
   `LuisMitaHL/laotrared-openwrt-antilag`, with the LuCI app installing
   `luci-app-antilag/www` + `po` from the checkout and keeping `menu.d`/`acl.d`
-  inline; `usteer-ng` from `NilsRo/usteer-ng`, installing upstream's init
+  inline; `usteer-pro` from `LuisMitaHL/usteer-pro`, installing its init
   script and config from its pinned commit). This feed is the build recipe;
   bump `PKG_SOURCE_VERSION` (+ `PKG_SOURCE_DATE`) in the pin Makefiles when
-  the upstream repo changes. `usteer-ng` declares `PROVIDES:=usteer
-  usteer-ng` / `REPLACES:=usteer`; the builder rejects a `.config` selecting
-  stock `CONFIG_PACKAGE_usteer=y`.
+  the source repo changes. `usteer-pro` declares `PROVIDES:=usteer
+  usteer-pro` / `REPLACES:=usteer`; the builder rejects a `.config` selecting
+  stock `CONFIG_PACKAGE_usteer=y` and requires `CONFIG_PACKAGE_usteer-pro=y`.
   Both ap-isolation families are selected on every `ap` profile via
   `configs/ap.config` in the builder. The `ap-isolation` Makefile also defines
   the qca8k-only `ap-isolation-fdb` add-on (stale-ATU roaming workaround),
