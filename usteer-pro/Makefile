@@ -13,12 +13,12 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=usteer-pro
 PKG_VERSION:=2.0.0
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/LuisMitaHL/usteer-pro.git
 PKG_SOURCE_DATE:=2026-12-22
-PKG_SOURCE_VERSION:=6a776bb756240bfaf7320c688b0af91ded2cddef
+PKG_SOURCE_VERSION:=2ddf7fea1d202fea89cf3a02cac6707e442552f4
 
 PKG_MIRROR_HASH:=skip
 
