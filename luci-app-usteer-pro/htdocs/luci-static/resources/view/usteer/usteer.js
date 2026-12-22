@@ -8,6 +8,36 @@
 'require view.usteer.helpers as H';
 
 /*
+ * LuCI's DOM.create only appends the first child argument and does not flatten
+ * arrays; a null entry in a child array becomes the literal text "null" and a
+ * nested array becomes "[object HTMLDivElement]". Normalize children here so
+ * conditional rows and grouped cards render as DOM nodes.
+ */
+var _luciE = window.E;
+
+function _flattenChildren(value, out) {
+	if (Array.isArray(value)) {
+		for (var i = 0; i < value.length; i++)
+			_flattenChildren(value[i], out);
+	} else if (value !== null && value !== undefined && value !== false) {
+		out.push(value);
+	}
+	return out;
+}
+
+function E(tag, attr) {
+	var rest = Array.prototype.slice.call(arguments, 2);
+	var isAttrs = attr !== null && typeof attr === 'object' &&
+		!Array.isArray(attr) && !(typeof attr.nodeType === 'number');
+	if (isAttrs) {
+		var children = rest.length ? _flattenChildren(rest, []) : undefined;
+		return _luciE(tag, attr, children);
+	}
+	var data = _flattenChildren([ attr ].concat(rest), []);
+	return _luciE(tag, data);
+}
+
+/*
  * LuCI view for usteer-pro.
  *
  * UI contract is intentionally centralized in helpers.js and the _uci* helpers
