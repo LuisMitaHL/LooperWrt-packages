@@ -12,7 +12,7 @@ include $(TOPDIR)/rules.mk
 #
 
 PKG_NAME:=luci-app-usteer-pro
-PKG_VERSION:=1.0.0
+PKG_VERSION:=2.0.0
 PKG_RELEASE:=1
 
 PKG_LICENSE:=Apache-2.0
@@ -35,7 +35,7 @@ define Package/luci-app-usteer-pro
 endef
 
 define Package/luci-app-usteer-pro/description
-  LuCI status, clients, network/hearing-map and configuration page for the
+  LuCI status, clients, AP-class policy, profiles and settings page for the
   usteer-pro roaming/band-steering daemon.
 endef
 

@@ -35,8 +35,9 @@ the package table and the net-snmp rebase procedure — don't duplicate them her
   inline; `usteer-pro` from `LuisMitaHL/usteer-pro`, installing its init
   script and config from its pinned commit). This feed is the build recipe;
   bump `PKG_SOURCE_VERSION` (+ `PKG_SOURCE_DATE`) in the pin Makefiles when
-  the source repo changes. `usteer-pro` declares `PROVIDES:=usteer
-  usteer-pro` / `REPLACES:=usteer`; the builder rejects a `.config` selecting
+  the source repo changes. `usteer-pro` declares `CONFLICTS:=usteer` and owns
+  only its own `usteer-pro` service/config/ubus namespace (no `PROVIDES` or
+  `REPLACES` compatibility shim); the builder rejects a `.config` selecting
   stock `CONFIG_PACKAGE_usteer=y` and requires `CONFIG_PACKAGE_usteer-pro=y`.
   Both ap-isolation families are selected on every `ap` profile via
   `configs/ap.config` in the builder. The `ap-isolation` Makefile also defines
