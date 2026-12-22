@@ -1978,7 +1978,7 @@ return view.extend({
 				_('Update usteer-pro and luci-app-usteer-pro together so the get_client_info method is available. Monitoring of clients and per-MAC override configuration still work.'));
 		if (st.schemaOk && st.configOk && st.uci.loaded) {
 			var map = H.optionMap(st.schema);
-			var unknownCfg = Object.keys(st.config || {}).filter(function(k) { return !H.has(map, k); });
+			var unknownCfg = Object.keys(st.config || {}).filter(function(k) { return k !== 'schema_version' && !H.has(map, k); });
 			if (unknownCfg.length)
 				push('config_unknown_options', 'warning',
 					_('get_config returned options that are not in the daemon schema: %s.').format(unknownCfg.join(', ')));
@@ -2770,8 +2770,12 @@ return view.extend({
 		if (diff.skipped.length) {
 			content.push(E('h4', {}, _('Skipped or unavailable profile values')));
 			content.push(E('ul', {}, diff.skipped.map(function(s) {
-				return E('li', {}, E('code', {}, s.name) + ' — ' + self._skipReasonText(s.reason) +
-					(s.value !== undefined ? ' ' + _('(value: %s)').format(formatValue(s.value)) : ''));
+				return E('li', {}, [
+					E('code', {}, s.name),
+					' — ',
+					self._skipReasonText(s.reason),
+					s.value !== undefined ? ' ' + _('(value: %s)').format(formatValue(s.value)) : ''
+				]);
 			})));
 		}
 		if (outside.length) {
@@ -2861,8 +2865,11 @@ return view.extend({
 			E('p', {}, _('Reset %s steering option(s) to their automatic schema defaults?').format(String(changes.length))),
 			E('div', { 'class': 'usteer-alert warn' }, _('This writes explicit default values (or removes options whose default is empty) in /etc/config/usteer-pro and applies them.')),
 			E('ul', {}, changes.map(function(ch) {
-				return E('li', {}, E('code', {}, ch.opt.name) + ': ' +
-					self._formatOptionValue(ch.opt, ch.current) + ' → ' + self._formatOptionValue(ch.opt, ch.next));
+				return E('li', {}, [
+					E('code', {}, ch.opt.name),
+					': ',
+					self._formatOptionValue(ch.opt, ch.current) + ' → ' + self._formatOptionValue(ch.opt, ch.next)
+				]);
 			})),
 			E('p', { 'class': 'usteer-muted' },
 				_('Preserved by this reset: general/network/interface/SSID/hostname settings, syslog/logging and event-log settings, monitor-only safety, per-client overrides and aggressiveness lists, and all AP class/radio section assignments. Only the options listed above are changed.')),
@@ -3029,7 +3036,7 @@ return view.extend({
 			var content = [
 				E('p', {}, _('Fix the validation errors below before saving:')),
 				E('ul', {}, Object.keys(validation).map(function(name) {
-					return E('li', {}, E('code', {}, name) + ': ' + validation[name]);
+					return E('li', {}, [ E('code', {}, name), ': ' + validation[name] ]);
 				}))
 			];
 			this._showInfoModal(_('Cannot save settings'), content);
@@ -3248,9 +3255,9 @@ return view.extend({
 						w.code ? E('code', {}, w.code) : null,
 						w.source === 'daemon' ? E('span', { 'class': 'usteer-muted' }, ' ' + _('reported by daemon')) : null
 					]),
-					E('div', {}, E('strong', {}, _('Message:')) + ' ' + (w.message || _('No message supplied.'))),
-					E('div', {}, E('strong', {}, _('Cause:')) + ' ' + w.cause),
-					E('div', {}, E('strong', {}, _('Resolution:')) + ' ' + w.resolution)
+					E('div', {}, [ E('strong', {}, _('Message:')), ' ' + (w.message || _('No message supplied.')) ]),
+					E('div', {}, [ E('strong', {}, _('Cause:')), ' ' + w.cause ]),
+					E('div', {}, [ E('strong', {}, _('Resolution:')), ' ' + w.resolution ])
 				]));
 			});
 		}
@@ -3291,7 +3298,7 @@ return view.extend({
 						' ',
 						badge(_('Guess: %s').format(roleLabel(s.role)), 'warn', _('Suggested role, not applied automatically'))
 					]),
-					E('div', {}, E('strong', {}, _('Reason:')) + ' ' + reason),
+					E('div', {}, [ E('strong', {}, _('Reason:')), ' ' + reason ]),
 					E('div', { 'class': 'usteer-muted' }, _('Applying writes explicit documented UCI ap_class and ap_class_radio values after confirmation. Rejecting only hides this guess for the current page session.')),
 					E('div', { 'style': 'margin-top:.4rem' }, [
 						E('button', {
@@ -3884,8 +3891,10 @@ return view.extend({
 		} else {
 			attemptEl.push(E('p', {}, _('Outcomes: %s').format(formatValue(outcomesRaw))));
 		}
-		attemptEl.push(E('p', {}, E('strong', {}, _('Cooldown:')) + ' ' +
-			(cooldownRaw === null || cooldownRaw === undefined || cooldownRaw === '' ? _('No cooldown reported.') : formatValue(cooldownRaw))));
+		attemptEl.push(E('p', {}, [
+			E('strong', {}, _('Cooldown:')),
+			' ' + (cooldownRaw === null || cooldownRaw === undefined || cooldownRaw === '' ? _('No cooldown reported.') : formatValue(cooldownRaw))
+		]));
 		sections.push(E('section', {}, [ E('h4', {}, _('Recent attempts, outcomes and cooldown')), attemptEl ]));
 
 		/* Override editor */
