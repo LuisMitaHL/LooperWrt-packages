@@ -76,6 +76,10 @@ print('ok: no legacy method/object/probing references')
 for marker in ["'require view'", "'require uci'", "'require rpc'", 'view.extend(']:
     if marker not in js:
         raise SystemExit('missing LuCI idiom: %s' % marker)
+helpers = open(os.path.join(js_dir, 'helpers.js'), encoding='utf-8').read()
+for marker in ["'require baseclass'", 'return baseclass.extend(']:
+    if marker not in helpers:
+        raise SystemExit('helpers.js must export a LuCI class: missing %s' % marker)
 if not re.search(r'["\']path["\']\s*:\s*["\']usteer/usteer["\']', open(os.path.join(root, 'root/usr/share/luci/menu.d/luci-app-usteer-pro.json')).read()):
     raise SystemExit('menu path does not point at view usteer/usteer')
 print('ok: LuCI view idiom and menu path')

@@ -1,4 +1,5 @@
 'use strict';
+'require baseclass';
 
 /*
  * Pure data and UCI mapping helpers for luci-app-usteer-pro.
@@ -744,7 +745,7 @@ function reasonText(code) {
 	return map[s] || '';
 }
 
-return {
+return baseclass.extend({
 	CONFIG: CONFIG,
 	SECTION_TYPES: SECTION_TYPES,
 	SECTION_SPECS: SECTION_SPECS,
@@ -787,4 +788,4 @@ return {
 	uciSectionsOfType: uciSectionsOfType,
 	sectionSpecByOption: sectionSpecByOption,
 	reasonText: reasonText
-};
+});
