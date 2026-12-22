@@ -11,7 +11,7 @@
  * LuCI view for usteer-pro.
  *
  * UI contract is intentionally centralized in helpers.js and the _uci* helpers
- * below: global options live in an unnamed/global section of /etc/config/usteer-pro,
+ * below: global options live in the `settings` section of /etc/config/usteer-pro,
  * while the documented section options are stored as ap_class, ap_class_radio and
  * mac_override sections. Nothing is steered or kicked from this view; it only reads
  * daemon ubus state and writes explicit UCI configuration that the daemon init
@@ -2054,9 +2054,9 @@ return view.extend({
 		var st = this.state;
 		if (st.uci.globalSid)
 			return st.uci.globalSid;
-		var sid = uci.add(H.CONFIG, 'usteer-pro');
+		var sid = uci.add(H.CONFIG, 'settings');
 		st.uci.globalSid = sid;
-		st.uci.globalType = 'usteer-pro';
+		st.uci.globalType = 'settings';
 		return sid;
 	},
 

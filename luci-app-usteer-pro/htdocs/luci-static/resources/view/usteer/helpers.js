@@ -696,7 +696,7 @@ function uciSectionArray(sections, spec) {
 
 function findGlobalSection(sections, globalTypes) {
 	var list = Array.isArray(sections) ? sections : [];
-	var preferred = globalTypes || [ 'usteer-pro', 'usteer', 'global' ];
+	var preferred = globalTypes || [ 'settings' ];
 	var i;
 	for (i = 0; i < list.length; i++)
 		if (list[i] && preferred.indexOf(list[i]['.type']) >= 0)
