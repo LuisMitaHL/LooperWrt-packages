@@ -1014,9 +1014,22 @@ return view.extend({
 			'.usteer-opt-controls{display:flex;flex-direction:column;gap:.25rem;margin-top:.35rem}',
 			'.usteer-error{color:var(--error,#c62828)}',
 			'.usteer-check{display:inline-flex;align-items:center;gap:.35rem}',
+			'.usteer-card{min-width:0;max-width:100%;box-sizing:border-box}',
+			'.usteer-card p{margin:.3rem 0}',
+			'.usteer-radio-card{min-width:0;border-top:1px solid var(--border-color-low,#ddd);padding-top:.55rem;margin-top:.55rem}',
+			'.usteer-radio-head{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .65rem;margin-bottom:.35rem}',
+			'.usteer-radio-head h4{margin:0}',
+			'.usteer-badges{display:flex;flex-wrap:wrap;gap:.2rem}',
+			'.usteer-badges .usteer-badge{margin:0}',
+			'.usteer-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.35rem .75rem;margin:.35rem 0 .5rem}',
+			'.usteer-dl-item{min-width:0}',
+			'.usteer-dl dt{font-size:.78em;font-weight:600;color:var(--text-color-low,#666);line-height:1.25}',
+			'.usteer-dl dd{margin:.05rem 0 0;overflow-wrap:anywhere;line-height:1.3}',
 			'.usteer-inline-form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end;margin-top:.5rem}',
 			'.usteer-inline-form .usteer-field{display:flex;flex-direction:column;gap:.15rem}',
-			'@media(max-width:600px){.usteer-card{padding:.6rem}.usteer-kv{grid-template-columns:1fr}}'
+			'.usteer-form-row{display:flex;flex-direction:column;gap:.15rem;min-width:10rem}',
+			'.usteer-actions{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.45rem}',
+			'@media(max-width:600px){.usteer-card{padding:.6rem}.usteer-kv{grid-template-columns:1fr}.usteer-dl{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}}'
 		].join('');
 	},
 
@@ -4277,19 +4290,24 @@ return view.extend({
 				E('div', { 'class': 'usteer-badges' }, badgeRow.filter(Boolean))
 			]),
 			E('dl', { 'class': 'usteer-dl' }, [
-				E('dt', {}, _('AP name')), E('dd', {}, group.apLabel || _('—')),
-				E('dt', {}, _('AP address')), E('dd', {}, group.apAddr || _('—')),
-				E('dt', {}, _('Radio')), E('dd', {}, group.radio || _('—')),
-				E('dt', {}, _('Bands')), E('dd', {}, group.bandText || _('Unknown band')),
-				E('dt', {}, _('Hardware capabilities')), E('dd', {}, group.capabilityParts.length ? group.capabilityParts.join(' · ') : _('Not reported')),
-				E('dt', {}, _('AP class')), E('dd', {}, group.apClass || _('Unassigned')),
-				E('dt', {}, _('Role')), E('dd', {}, roleLabel(group.role) + (group.roleSource ? ' (' + group.roleSource + ')' : '')),
-				E('dt', {}, _('Tier')), E('dd', {}, group.tier !== null ? String(group.tier) + (group.tierSource ? ' (' + group.tierSource + ')' : '') : _('Not reported')),
-				E('dt', {}, _('Clients')), E('dd', {}, this._countOrDash(group.clients)),
-				E('dt', {}, _('Capacity / load')), E('dd', {}, this._radioLoadText(group.load, group.usePct, group.maxAssoc)),
-				E('dt', {}, _('Capacity weight')), E('dd', {}, group.capacityWeight !== null ? String(group.capacityWeight) + (group.capacityWeightSource ? ' (' + group.capacityWeightSource + ')' : '') : _('Not reported')),
-				E('dt', {}, _('Signal offset')), E('dd', {}, group.signalOffset !== null ? String(group.signalOffset) + ' dB' : _('Not reported'))
-			]),
+				[ _('AP name'), group.apLabel || _('—') ],
+				[ _('AP address'), group.apAddr || _('—') ],
+				[ _('Radio'), group.radio || _('—') ],
+				[ _('Bands'), group.bandText || _('Unknown band') ],
+				[ _('Hardware capabilities'), group.capabilityParts.length ? group.capabilityParts.join(' · ') : _('Not reported') ],
+				[ _('AP class'), group.apClass || _('Unassigned') ],
+				[ _('Role'), roleLabel(group.role) + (group.roleSource ? ' (' + group.roleSource + ')' : '') ],
+				[ _('Tier'), group.tier !== null ? String(group.tier) + (group.tierSource ? ' (' + group.tierSource + ')' : '') : _('Not reported') ],
+				[ _('Clients'), this._countOrDash(group.clients) ],
+				[ _('Capacity / load'), this._radioLoadText(group.load, group.usePct, group.maxAssoc) ],
+				[ _('Capacity weight'), group.capacityWeight !== null ? String(group.capacityWeight) + (group.capacityWeightSource ? ' (' + group.capacityWeightSource + ')' : '') : _('Not reported') ],
+				[ _('Signal offset'), group.signalOffset !== null ? String(group.signalOffset) + ' dB' : _('Not reported') ]
+			].map(function(pair) {
+				return E('div', { 'class': 'usteer-dl-item' }, [
+					E('dt', {}, pair[0]),
+					E('dd', {}, pair[1])
+				]);
+			})),
 			E('div', { 'class': 'usteer-table-wrap' }, E('table', { 'class': 'usteer-table' }, [
 				E('thead', {}, E('tr', {}, [
 					E('th', { 'scope': 'col' }, _('Interface / BSS')),
