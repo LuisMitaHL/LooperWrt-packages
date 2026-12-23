@@ -1029,7 +1029,16 @@ return view.extend({
 			'.usteer-inline-form .usteer-field{display:flex;flex-direction:column;gap:.15rem}',
 			'.usteer-form-row{display:flex;flex-direction:column;gap:.15rem;min-width:10rem}',
 			'.usteer-actions{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.45rem}',
-			'@media(max-width:600px){.usteer-card{padding:.6rem}.usteer-kv{grid-template-columns:1fr}.usteer-dl{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}}'
+			'.usteer-profile-picker{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}',
+			'.usteer-profile-picker select{min-width:22rem;max-width:100%;flex:1 1 18rem}',
+			'.usteer-profile-details{margin-top:.75rem;padding:.65rem .8rem;border:1px solid var(--border-color-medium,#ccc);border-radius:var(--border-radius,4px);background:var(--background-color-medium,transparent)}',
+			'.usteer-profile-details h4{margin:0 0 .3rem}',
+			'.usteer-profile-details ul{list-style:none;margin:.35rem 0 0;padding:0}',
+			'.usteer-profile-details li{margin:.2rem 0;line-height:1.35}',
+			'.usteer-feature-mark{font-weight:700;margin-right:.4rem}',
+			'.usteer-feature-mark.good{color:var(--success,#2e7d32)}',
+			'.usteer-feature-mark.bad{color:var(--error,#c62828)}',
+			'@media(max-width:600px){.usteer-card{padding:.6rem}.usteer-kv{grid-template-columns:1fr}.usteer-dl{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}.usteer-profile-picker select{min-width:0;width:100%}}'
 		].join('');
 	},
 
@@ -2720,109 +2729,6 @@ return view.extend({
 		if (opt.kind === 'section')
 			return _('%s section(s)').format(String(Array.isArray(value) ? value.length : 0));
 		return formatValue(value);
-	},
-
-	_skipReasonText: function(reason) {
-		var s = String(reason || '');
-		if (/not present in the daemon schema/.test(s))
-			return _('Option is not present in the daemon schema.');
-		if (/Section options are not changed by profiles/.test(s))
-			return _('Section options are not changed by profiles.');
-		if (/^Profile value is invalid: /.test(s))
-			return _('Profile value is invalid: %s').format(s.replace(/^Profile value is invalid: /, ''));
-		return s;
-	},
-
-	_openProfilePreview: function(profileName) {
-		var self = this;
-		var st = this.state;
-		if (!st.schemaOk || !st.schema) {
-			ui.addNotification(_('Schema unavailable'), E('p', {}, _('Profiles require the daemon get_schema method.')), 'error');
-			return;
-		}
-		var profile = H.getProfile(st.schema, profileName);
-		if (!profile) {
-			ui.addNotification(_('Profile unavailable'), E('p', {}, _('The daemon schema does not define profile %s.').format(profileName)), 'error');
-			return;
-		}
-		var diff = H.profileDiff(st.schema, profile, st.effective);
-		var profileOptNames = {};
-		Object.keys(profile.options || {}).forEach(function(k) { profileOptNames[k] = true; });
-		var outside = st.schema.options.filter(function(opt) {
-			if (H.has(profileOptNames, opt.name) || opt.kind === 'section')
-				return false;
-			var cur = H.normalizeOptionValue(opt, st.effective[opt.name]);
-			var def = H.normalizeOptionValue(opt, opt.default);
-			return !H.valuesEqual(cur, def);
-		}).map(function(opt) { return opt.name; });
-		var targetMonitor = profile.options && H.has(profile.options, 'monitor_only') ?
-			H.normalizeScalar({ kind: 'bool' }, profile.options.monitor_only) : null;
-		var content = [];
-		var titleText = firstString(profile.title, H.profileTitle(st.schema, profile.name));
-		content.push(E('p', {}, firstString(profile.description, _('No description supplied by the daemon for this profile.'))));
-		content.push(E('p', { 'class': 'usteer-muted' },
-			_('Current: %s → Profile: %s').format(
-				this._currentProfileName() === 'custom' ? _('Custom settings') : H.profileTitle(st.schema, this._currentProfileName()),
-				titleText)));
-		if (Object.keys(st.settings.rawDrafts || {}).length)
-			content.push(E('div', { 'class': 'usteer-alert warn' }, _('You have unsaved Settings edits. Applying this profile will clear those drafts; they will not be saved.')));
-		if (this._isMonitorOnly() && targetMonitor === false)
-			content.push(E('div', { 'class': 'usteer-alert danger', 'role': 'alert' }, _('Monitor-only is currently active. This profile sets monitor_only to disabled; after applying, steering can become active.')));
-		if (targetMonitor === true)
-			content.push(E('div', { 'class': 'usteer-alert warn' }, _('This profile enables monitor_only; all steering actions will be disabled after applying.')));
-		content.push(E('h4', {}, _('Changes to write')));
-		if (!diff.changed.length) {
-			content.push(E('p', {}, _('No writable option changes: the current values already match this profile.')));
-		} else {
-			content.push(E('div', { 'class': 'usteer-table-wrap' }, E('table', { 'class': 'usteer-table' }, [
-				E('thead', {}, E('tr', {}, [
-					E('th', { 'scope': 'col' }, _('Option')),
-					E('th', { 'scope': 'col' }, _('Current')),
-					E('th', { 'scope': 'col' }, _('Profile value'))
-				])),
-				E('tbody', {}, diff.changed.map(function(ch) {
-					return E('tr', {}, [
-						E('td', {}, ch.name),
-						E('td', {}, self._formatOptionValue(ch.opt, ch.current)),
-						E('td', {}, self._formatOptionValue(ch.opt, ch.next))
-					]);
-				}))
-			])));
-		}
-		if (diff.skipped.length) {
-			content.push(E('h4', {}, _('Skipped or unavailable profile values')));
-			content.push(E('ul', {}, diff.skipped.map(function(s) {
-				return E('li', {}, [
-					E('code', {}, s.name),
-					' — ',
-					self._skipReasonText(s.reason),
-					s.value !== undefined ? ' ' + _('(value: %s)').format(formatValue(s.value)) : ''
-				]);
-			})));
-		}
-		if (outside.length) {
-			content.push(E('div', { 'class': 'usteer-alert warn' },
-				_('These options differ from schema defaults but are not part of this profile, so they are left unchanged and the result may remain Custom settings: %s.').format(outside.join(', '))));
-		}
-		content.push(E('p', { 'class': 'usteer-muted' },
-			_('Applying writes explicit UCI options for the changed fields above to the global section of /etc/config/usteer-pro. Other network, interface, SSID, syslog/logging, class and per-MAC override settings are not changed. There is no hidden runtime overlay.')));
-		var buttons = [
-			E('button', { 'type': 'button', 'class': 'btn', 'click': ui.hideModal }, diff.changed.length ? _('Cancel') : _('Close')),
-		];
-		if (diff.changed.length) {
-			buttons.push(E('button', {
-				'type': 'button',
-				'class': 'btn cbi-button-action important',
-				'click': function() {
-					ui.hideModal();
-					self._applyProfile(profile, diff.changed);
-				}
-			}, _('Apply profile')));
-		}
-		ui.showModal(_('Preview profile: %s').format(titleText), [
-			E('div', { 'class': 'usteer-modal-body' }, content),
-			E('div', { 'class': 'right' }, buttons)
-		]);
 	},
 
 	_applyProfile: function(profile, changes) {
@@ -4594,61 +4500,147 @@ return view.extend({
 		return nodes;
 	},
 
+	_profileFeatures: function(profile) {
+		var st = this.state;
+		var optMap = H.optionMap(st.schema);
+		var provided = profile.options || {};
+		var getValue = function(name) {
+			var opt = optMap[name];
+			var raw = H.has(provided, name) ? provided[name] : (opt ? opt.default : undefined);
+			return opt ? H.normalizeOptionValue(opt, raw) : raw;
+		};
+		var numValue = function(name) {
+			var n = Number(getValue(name));
+			return Number.isFinite(n) ? n : 0;
+		};
+		var boolValue = function(name) { return !!getValue(name); };
+		var features = [];
+		var add = function(enabled, text) { features.push({ enabled: enabled, text: text }); };
+
+		if (boolValue('monitor_only')) {
+			add(true, _('Monitor-only mode: no steering, disassociation or kick'));
+			add(false, _('Automatic AP and band steering'));
+			return features;
+		}
+		var aggressiveness = numValue('aggressiveness');
+		add(aggressiveness > 0, aggressiveness > 0 ?
+			_('BSS transition steering (aggressiveness %s)').format(String(aggressiveness)) :
+			_('BSS transition steering (disabled)'));
+		add(boolValue('assoc_steering'), boolValue('assoc_steering') ? _('Association steering') : _('Association steering (disabled)'));
+		add(boolValue('probe_steering'), boolValue('probe_steering') ? _('Probe-request steering') : _('Probe-request steering (disabled)'));
+		var bandInterval = numValue('band_steering_interval');
+		var bandThreshold = numValue('band_steering_threshold');
+		add(bandInterval > 0 && bandThreshold > 0, bandInterval > 0 && bandThreshold > 0 ?
+			_('Band steering every %s s with %s dB threshold').format(String(bandInterval / 1000), String(bandThreshold)) :
+			_('Band steering (disabled)'));
+		var loadThreshold = numValue('load_balancing_threshold');
+		add(loadThreshold > 0, loadThreshold > 0 ?
+			_('Load balancing between APs (threshold %s)').format(String(loadThreshold)) :
+			_('Load balancing between APs (disabled)'));
+		var loadKick = boolValue('load_kick_enabled');
+		add(loadKick, loadKick ? _('Load-based kicks') : _('Load-based kicks (disabled)'));
+		var weighting = numValue('ap_class_weighting');
+		var bandGating = boolValue('ap_class_band_gating');
+		add(weighting > 0 || bandGating, weighting > 0 || bandGating ?
+			_('AP class capacity weighting (%s%%)').format(String(weighting)) + (bandGating ? ' + ' + _('band gating') : '') :
+			_('AP class capacity weighting (disabled)'));
+		return features;
+	},
+
 	_settingsProfilesCard: function() {
 		var self = this;
 		var st = this.state;
 		var profiles = st.schema.profiles || [];
+		if (!profiles.length) {
+			return E('div', { 'class': 'usteer-card' }, [
+				E('h3', {}, _('Roaming profile')),
+				E('div', { 'class': 'usteer-alert warn' }, _('The daemon schema advertises no profiles. Advanced options remain available below.'))
+			]);
+		}
 		var current = this._currentProfileName();
-		var profileCards = profiles.map(function(profile) {
-			var name = firstString(profile.name);
-			var title = firstString(profile.title, H.profileTitle(st.schema, name));
+		var selected = H.has(st.settings, 'profileChoice') && st.settings.profileChoice !== null && st.settings.profileChoice !== undefined ?
+			String(st.settings.profileChoice) : (current && current !== 'custom' ? current : '');
+		if (selected && !H.getProfile(st.schema, selected))
+			selected = '';
+		var options = [ { value: '', label: _('Custom / current settings') } ].concat(profiles.map(function(profile) {
+			return { value: firstString(profile.name), label: firstString(profile.title, H.profileTitle(st.schema, profile.name)) };
+		}));
+		var details = E('div', { 'class': 'usteer-profile-details', 'aria-live': 'polite' });
+		var applyButton = E('button', {
+			'type': 'button',
+			'class': 'btn cbi-button-action',
+			'disabled': !st.uci.loaded ? true : null
+		}, _('Apply profile values'));
+
+		var renderDetails = function(profileName) {
+			while (details.firstChild)
+				details.removeChild(details.firstChild);
+			var profile = H.getProfile(st.schema, profileName);
+			if (!profile) {
+				applyButton.disabled = true;
+				details.appendChild(E('div', {}, [
+					E('strong', {}, _('Custom configuration')),
+					E('p', { 'class': 'usteer-muted' }, _('The current settings do not match a built-in profile. Select a profile above to preview its settings and values.'))
+				]));
+				return;
+			}
+			applyButton.disabled = !st.uci.loaded;
+			var title = firstString(profile.title, H.profileTitle(st.schema, profile.name));
 			var description = firstString(profile.description, _('No description supplied by the daemon for this profile.'));
-			var isCurrent = current === name;
-			var isDefault = name === 'balanced';
-			return E('div', { 'class': 'usteer-profile-card' + (isCurrent ? ' is-current' : ''), 'data-profile': name }, [
-				E('div', { 'class': 'usteer-profile-head' }, [
-					E('strong', {}, title),
-					E('div', { 'class': 'usteer-badges' }, [
-						isCurrent ? badge(_('Current'), 'ok') : null,
-						isDefault ? badge(_('Default'), 'info', _('Default automatic profile')) : null
-					].filter(Boolean))
+			var isCurrent = current === profile.name;
+			var features = self._profileFeatures(profile);
+			var featureList = E('ul', {}, features.map(function(feature) {
+				return E('li', {}, [
+					E('span', { 'class': 'usteer-feature-mark ' + (feature.enabled ? 'good' : 'bad'), 'aria-hidden': 'true' }, feature.enabled ? '✓' : '✗'),
+					E('span', {}, feature.text)
+				]);
+			}));
+			var nodes = [
+				E('h4', {}, [
+					title,
+					isCurrent ? ' ' + _('(matches current settings)') : null
 				]),
 				E('p', { 'class': 'usteer-muted' }, description),
-				E('div', { 'class': 'usteer-actions' }, [
-					E('button', {
-						'type': 'button',
-						'class': 'btn cbi-button-action',
-						'disabled': !st.uci.loaded ? true : null,
-						'click': function() { self._openProfilePreview(name); }
-					}, _('Preview changes…'))
-				])
-			]);
+				E('h4', {}, _('What this profile does')),
+				featureList
+			];
+			var targetMonitor = H.has(profile.options || {}, 'monitor_only') ?
+				H.normalizeOptionValue(H.optionMap(st.schema).monitor_only, profile.options.monitor_only) : null;
+			if (Object.keys(st.settings.rawDrafts || {}).length)
+				nodes.push(E('div', { 'class': 'usteer-alert warn' }, _('You have unsaved Settings edits. Applying this profile will clear those drafts; they will not be saved.')));
+			if (self._isMonitorOnly() && targetMonitor === false)
+				nodes.push(E('div', { 'class': 'usteer-alert danger', 'role': 'alert' }, _('Monitor-only is currently active. This profile sets monitor_only to disabled; after applying, steering can become active.')));
+			if (targetMonitor === true)
+				nodes.push(E('div', { 'class': 'usteer-alert warn' }, _('This profile enables monitor_only; all steering actions will be disabled after applying.')));
+			var diff = H.profileDiff(st.schema, profile, st.effective);
+			if (diff.skipped.length)
+				nodes.push(E('p', { 'class': 'usteer-muted' }, _('Some profile options are unavailable in this daemon schema and will be skipped.')));
+			nodes.forEach(function(node) { details.appendChild(node); });
+		};
+
+		var select = selectInput(selected, options, function(ev) {
+			st.settings.profileChoice = ev.target.value;
+			renderDetails(ev.target.value);
+		}, { 'class': 'cbi-input-select', 'id': 'usteer-profile-select', 'aria-label': _('Roaming profile') });
+		applyButton.addEventListener('click', function() {
+			var profile = H.getProfile(st.schema, select.value);
+			if (!profile)
+				return;
+			var diff = H.profileDiff(st.schema, profile, st.effective);
+			if (!diff.changed.length) {
+				ui.addNotification(_('Profile already applied'), E('p', {}, _('No writable option changes: the current values already match this profile.')), 'info');
+				return;
+			}
+			self._applyProfile(profile, diff.changed);
 		});
-		var content = [
-			E('p', { 'class': 'usteer-muted' },
-				_('Choose an intent-level profile from the daemon schema. Preview lists the changed options, skipped/unavailable values and scope, then writes explicit option values to UCI when you confirm. Profiles never install a hidden overlay.')),
-			E('div', { 'class': 'usteer-alert info' }, [
-				E('strong', {}, current === 'custom' ? _('Current profile: Custom settings') : _('Current profile: %s').format(H.profileTitle(st.schema, current))),
-				E('p', {}, current === 'custom' ?
-					_('The current /etc/config/usteer-pro values diverge from every advertised profile. Preview a profile to see exact changes, or adjust Advanced options below. Applying a profile only writes its own changed options; unrelated options stay as they are and may keep the result Custom.') :
-					_('The current /etc/config/usteer-pro values match this profile. Previewing another profile shows exact UCI option changes before anything is written.'))
-			]),
-			profiles.length ? E('div', { 'class': 'usteer-profile-grid' }, profileCards) :
-				E('div', { 'class': 'usteer-alert warn' }, _('The daemon schema advertises no profiles. Advanced options remain available below.'))
-		];
-		var relevantWarnings = (st.warnings || []).filter(function(w) {
-			return [ 'schema_invalid', 'schema_mismatch', 'schema_version_mismatch', 'schema_unknown_type',
-				'config_method_missing', 'config_unavailable', 'config_unknown_options',
-				'config_missing_options', 'config_not_active', 'uci_load_failed' ].indexOf(w.code) >= 0;
-		});
-		if (relevantWarnings.length) {
-			content.push(E('div', { 'class': 'usteer-alert warn' }, relevantWarnings.map(function(w) {
-				return E('div', {}, humanizeKey(w.code || '') + ': ' + (w.message || ''));
-			})));
-		}
+		renderDetails(selected);
+
 		return E('div', { 'class': 'usteer-card' }, [
-			E('h3', {}, _('Steering profile')),
-			E('div', {}, content)
+			E('h3', {}, _('Roaming profile')),
+			E('p', { 'class': 'usteer-muted' },
+				_('Choose a tuning preset for your deployment situation. Selecting a profile only previews its settings and values; click Apply profile values to write them to /etc/config/usteer-pro. Other settings such as network, syslog, SSIDs and AP classes are never changed.')),
+			E('div', { 'class': 'usteer-profile-picker' }, [ select, applyButton ]),
+			details
 		]);
 	},
 
