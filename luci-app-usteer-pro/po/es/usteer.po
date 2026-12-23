@@ -887,11 +887,6 @@ msgstr "Introduzca un número entero."
 msgid "Changed"
 msgstr "Modificado"
 
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:2918
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4826
-msgid "Default"
-msgstr "Predeterminado"
-
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:2939
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:2943
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:2970
@@ -2243,10 +2238,6 @@ msgstr "%s modificado(s) respecto al predeterminado"
 msgid "All defaults"
 msgstr "Todos los valores predeterminados"
 
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4669
-msgid "Every option from daemon get_schema is rendered here with its description, type, default/recommended value, unit or range and validation. Advanced is collapsed by default. Edits are drafts until Save; refreshing the page discards them. Unknown schema options or types are surfaced as warnings and remain visible."
-msgstr "Todas las opciones de get_schema del daemon se muestran aquí con su descripción, tipo, valor predeterminado/recomendado, unidad o rango y validación. Avanzadas está contraído de forma predeterminada. Las ediciones son borradores hasta Guardar; actualizar la página los descarta. Las opciones o tipos desconocidos del esquema se muestran como advertencias y permanecen visibles."
-
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4679
 msgid "Hide advanced options"
 msgstr "Ocultar opciones avanzadas"
@@ -2254,10 +2245,6 @@ msgstr "Ocultar opciones avanzadas"
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4679
 msgid "Show advanced options"
 msgstr "Mostrar opciones avanzadas"
-
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4683
-msgid "Advanced options are hidden. Use “Show advanced options” to search, filter and edit every daemon schema option."
-msgstr "Las opciones avanzadas están ocultas. Use “Mostrar opciones avanzadas” para buscar, filtrar y editar todas las opciones del esquema del daemon."
 
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4692
 msgid "All groups"
@@ -2287,24 +2274,10 @@ msgstr "Ninguna opción coincide con la búsqueda o los filtros actuales."
 msgid "The daemon schema defines no options."
 msgstr "El esquema del daemon no define opciones."
 
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4784
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4811
-msgid "Advanced"
-msgstr "Avanzado"
-
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4809
 #, javascript-format
 msgid "Type: %s"
 msgstr "Tipo: %s"
-
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4810
-#, javascript-format
-msgid "Group: %s"
-msgstr "Grupo: %s"
-
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4811
-msgid "General"
-msgstr "General"
 
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4814
 #, javascript-format
@@ -2316,28 +2289,15 @@ msgstr "Unidad: %s"
 msgid "Range: %s"
 msgstr "Rango: %s"
 
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4818
-msgid "Section data is edited in dedicated views; defaults come from the daemon schema."
-msgstr "Los datos de sección se editan en vistas dedicadas; los valores predeterminados provienen del esquema del daemon."
-
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4819
 #, javascript-format
 msgid "Default / recommended: %s"
 msgstr "Predeterminado / recomendado: %s"
 
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4830
-msgid "No description supplied by the daemon for this option."
-msgstr "El daemon no proporcionó una descripción para esta opción."
-
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4837
 #, javascript-format
 msgid "Schema mismatch: section option %s has no dedicated editor mapping in this app. Its value is shown read-only so it is not hidden."
 msgstr "Discrepancia de esquema: la opción de sección %s no tiene un mapeo de editor dedicado en esta aplicación. Su valor se muestra como solo lectura para que no quede oculto."
-
-#: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4840
-#, javascript-format
-msgid "Value: %s. Edit these entries in the %s view; the schema-defined fields are %s."
-msgstr "Valor: %s. Edite estas entradas en la vista %s; los campos definidos por el esquema son %s."
 
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/usteer.js:4848
 msgid "Open Clients overrides"
@@ -2537,3 +2497,12 @@ msgstr "El daemon no proporciona este método (discrepancia de método o daemon 
 #: looperwrt-packages/luci-app-usteer-pro/htdocs/luci-static/resources/view/usteer/helpers.js:743
 msgid "The usteer-pro daemon is not reachable over ubus."
 msgstr "No se puede acceder al daemon usteer-pro mediante ubus."
+
+msgid "Edit these entries in the %s view; the schema-defined fields are %s."
+msgstr "Edita estas entradas en la vista %s; los campos definidos por el esquema son %s."
+
+msgid "Reset"
+msgstr "Restablecer"
+
+msgid "Schema options are grouped and shown compactly. Edits are drafts until Save; refreshing the page discards them. Unknown schema types stay visible as warnings and remain read-only."
+msgstr "Las opciones del esquema se agrupan y muestran de forma compacta. Las ediciones son borradores hasta Guardar; recargar la página los descarta. Los tipos desconocidos del esquema permanecen visibles como advertencias y en solo lectura."

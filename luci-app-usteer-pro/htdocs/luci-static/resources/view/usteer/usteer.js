@@ -1009,9 +1009,29 @@ return view.extend({
 			'.usteer-kv{display:grid;grid-template-columns:minmax(7rem,auto) 1fr;gap:.2rem .75rem;margin:.25rem 0}',
 			'.usteer-kv dt{font-weight:600}',
 			'.usteer-kv dd{margin:0}',
-			'.usteer-opt{border-bottom:1px solid var(--border-color-low,#ddd);padding:.6rem 0}',
-			'.usteer-opt-head{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}',
-			'.usteer-opt-controls{display:flex;flex-direction:column;gap:.25rem;margin-top:.35rem}',
+			'.usteer-card-head{display:flex;flex-wrap:wrap;gap:.4rem .75rem;align-items:center;justify-content:space-between}',
+			'.usteer-card-head h3{margin:0}',
+			'.usteer-card-title{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;min-width:0}',
+			'.usteer-toolbar .cbi-input-text{min-width:16rem;flex:1 1 16rem}',
+			'.usteer-toolbar .cbi-input-select{min-width:11rem}',
+			'.usteer-opt-group{margin-top:.75rem}',
+			'.usteer-opt-group:first-child{margin-top:.25rem}',
+			'.usteer-opt-group-head{display:flex;align-items:center;gap:.45rem;margin:0 0 .15rem;padding-bottom:.2rem;border-bottom:1px solid var(--border-color-low,#ddd);font-size:.95em}',
+			'.usteer-opt-group-count{font-size:.8em;font-weight:400;color:var(--text-color-low,#777)}',
+			'.usteer-opt-list{display:flex;flex-direction:column}',
+			'.usteer-opt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(11rem,1fr);gap:.35rem 1rem;align-items:start;border-bottom:1px solid var(--border-color-low,#ddd);padding:.45rem 0}',
+			'.usteer-opt:last-child{border-bottom:0}',
+			'.usteer-opt-info{min-width:0}',
+			'.usteer-opt-head{display:flex;flex-wrap:wrap;gap:.3rem .45rem;align-items:center}',
+			'.usteer-opt-name{font-weight:600}',
+			'.usteer-opt-desc{margin:.15rem 0 0;font-size:.88em;line-height:1.3;color:var(--text-color-medium,#555);overflow-wrap:anywhere}',
+			'.usteer-opt-meta{margin-top:.1rem;font-size:.78em;line-height:1.3;color:var(--text-color-low,#777);overflow-wrap:anywhere}',
+			'.usteer-opt-control{display:flex;flex-direction:column;gap:.2rem;min-width:0}',
+			'.usteer-opt-control-row{display:flex;align-items:center;gap:.35rem;min-width:0}',
+			'.usteer-opt-control-row .cbi-input-text,.usteer-opt-control-row .cbi-input-select,.usteer-opt-control-row textarea{flex:1 1 auto;min-width:0;width:auto}',
+			'.usteer-opt-control-row textarea{resize:vertical}',
+			'.usteer-opt-reset{flex:0 0 auto;padding:.2rem .45rem;font-size:.8em;line-height:1.2;white-space:nowrap}',
+			'.usteer-section-value{max-height:7rem;overflow:auto;margin:.25rem 0 0;padding:.35rem .5rem;border-radius:var(--border-radius,4px);background:var(--background-color-medium,transparent);font-size:.82em;white-space:pre-wrap;overflow-wrap:anywhere}',
 			'.usteer-error{color:var(--error,#c62828)}',
 			'.usteer-check{display:inline-flex;align-items:center;gap:.35rem}',
 			'.usteer-card{min-width:0;max-width:100%;box-sizing:border-box}',
@@ -1038,7 +1058,7 @@ return view.extend({
 			'.usteer-feature-mark{font-weight:700;margin-right:.4rem}',
 			'.usteer-feature-mark.good{color:var(--success,#2e7d32)}',
 			'.usteer-feature-mark.bad{color:var(--error,#c62828)}',
-			'@media(max-width:600px){.usteer-card{padding:.6rem}.usteer-kv{grid-template-columns:1fr}.usteer-dl{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}.usteer-profile-picker select{min-width:0;width:100%}}'
+			'@media(max-width:600px){.usteer-card{padding:.6rem}.usteer-kv{grid-template-columns:1fr}.usteer-dl{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}.usteer-profile-picker select{min-width:0;width:100%}.usteer-opt{grid-template-columns:1fr}.usteer-toolbar .cbi-input-text,.usteer-toolbar .cbi-input-select{min-width:0;width:100%}}'
 		].join('');
 	},
 
@@ -2907,17 +2927,20 @@ return view.extend({
 			errEl.textContent = err;
 			errEl.style.display = err ? '' : 'none';
 		}
+		var changed = false;
+		try {
+			changed = !H.defaultEquals(st.schema, opt, this._settingValueForDisplay(opt));
+		} catch (e) {
+			changed = true;
+		}
 		var chEl = this.contentEl.querySelector('[data-opt-changed="' + id + '"]');
 		if (chEl) {
-			var changed = false;
-			try {
-				changed = !H.defaultEquals(st.schema, opt, this._settingValueForDisplay(opt));
-			} catch (e) {
-				changed = true;
-			}
-			chEl.textContent = changed ? _('Changed') : _('Default');
-			chEl.setAttribute('class', 'usteer-badge ' + (changed ? 'warn' : 'muted'));
+			chEl.textContent = _('Changed');
+			chEl.style.display = changed ? '' : 'none';
 		}
+		var resetEl = this.contentEl.querySelector('[data-opt-reset="' + id + '"]');
+		if (resetEl)
+			resetEl.style.display = changed ? '' : 'none';
 	},
 
 	_setSettingDraft: function(opt, rawValue) {
@@ -4660,15 +4683,13 @@ return view.extend({
 		var open = !!st.settings.advancedOpen;
 		var nodes = [
 			E('div', { 'class': 'usteer-card-head' }, [
-				E('h3', {}, _('Advanced options')),
-				E('div', { 'class': 'usteer-badges' }, [
-					badge(_('%s options').format(String(options.length)), 'muted'),
-					changedCount ? badge(_('%s changed from default').format(String(changedCount)), 'warn') : badge(_('All defaults'), 'muted')
-				])
-			]),
-			E('p', { 'class': 'usteer-muted' },
-				_('Every option from daemon get_schema is rendered here with its description, type, default/recommended value, unit or range and validation. Advanced is collapsed by default. Edits are drafts until Save; refreshing the page discards them. Unknown schema options or types are surfaced as warnings and remain visible.')),
-			E('div', { 'class': 'usteer-actions' }, [
+				E('div', { 'class': 'usteer-card-title' }, [
+					E('h3', {}, _('Advanced options')),
+					E('div', { 'class': 'usteer-badges' }, [
+						badge(_('%s options').format(String(options.length)), 'muted'),
+						changedCount ? badge(_('%s changed from default').format(String(changedCount)), 'warn') : badge(_('All defaults'), 'muted')
+					])
+				]),
 				E('button', {
 					'type': 'button',
 					'class': 'btn cbi-button-action',
@@ -4678,12 +4699,12 @@ return view.extend({
 						self._renderCurrent();
 					}
 				}, open ? _('Hide advanced options') : _('Show advanced options'))
-			])
+			]),
+			E('p', { 'class': 'usteer-muted' },
+				_('Schema options are grouped and shown compactly. Edits are drafts until Save; refreshing the page discards them. Unknown schema types stay visible as warnings and remain read-only.'))
 		];
-		if (!open) {
-			nodes.push(E('p', { 'class': 'usteer-muted' }, _('Advanced options are hidden. Use “Show advanced options” to search, filter and edit every daemon schema option.')));
+		if (!open)
 			return E('div', { 'class': 'usteer-card' }, nodes);
-		}
 		var groups = [];
 		options.forEach(function(opt) {
 			var g = firstString(opt.group, 'general');
@@ -4693,7 +4714,7 @@ return view.extend({
 		var groupChoices = [{ value: '', label: _('All groups') }].concat(groups.map(function(g) {
 			return { value: g, label: humanizeKey(g) + ' (' + g + ')' };
 		}));
-		nodes.push(E('div', { 'class': 'usteer-toolbar' }, [
+		nodes.push(E('div', { 'class': 'usteer-toolbar usteer-advanced-filters' }, [
 			textInput(st.settings.filter, function(ev) {
 				st.settings.filter = ev.target.value;
 				self._updateAdvancedList();
@@ -4776,15 +4797,14 @@ return view.extend({
 		var blocks = [];
 		order.forEach(function(group) {
 			var opts = buckets[group];
-			var adv = opts.some(function(o) { return !!o.advanced; });
 			blocks.push(E('div', { 'class': 'usteer-opt-group' }, [
-				E('h4', {}, [
-					humanizeKey(group) + ' ',
-					E('code', {}, group),
-					' ',
-					adv ? badge(_('Advanced'), 'muted') : null
-				].filter(Boolean)),
-				opts.map(function(opt) { return self._buildAdvancedOptionRow(opt); })
+				E('h4', { 'class': 'usteer-opt-group-head' }, [
+					humanizeKey(group),
+					E('span', { 'class': 'usteer-opt-group-count' }, _('%s options').format(String(opts.length)))
+				]),
+				E('div', { 'class': 'usteer-opt-list' }, opts.map(function(opt) {
+					return self._buildAdvancedOptionRow(opt);
+				}))
 			]));
 		});
 		return blocks;
@@ -4806,29 +4826,28 @@ return view.extend({
 		var rangeText = H.rangeText(opt);
 		var err = st.settings.validation[opt.name] || '';
 		var typeText = firstString(opt.type, opt.kind || _('unknown'));
-		var meta = [
-			E('span', { 'class': 'usteer-muted' }, _('Type: %s').format(typeText)),
-			E('span', { 'class': 'usteer-muted' }, _('Group: %s').format(firstString(opt.group, 'general'))),
-			opt.advanced ? badge(_('Advanced'), 'muted') : badge(_('General'), 'muted')
+		var metaParts = [
+			_('Type: %s').format(typeText),
+			_('Default / recommended: %s').format(this._formatOptionValue(opt, defVal))
 		];
-		if (opt.unit)
-			meta.push(E('span', { 'class': 'usteer-muted' }, _('Unit: %s').format(opt.unit)));
-		if (rangeText)
-			meta.push(E('span', { 'class': 'usteer-muted' }, _('Range: %s').format(rangeText)));
-		var defaultText = opt.kind === 'section' ?
-			_('Section data is edited in dedicated views; defaults come from the daemon schema.') :
-			_('Default / recommended: %s').format(this._formatOptionValue(opt, defVal));
-		var headChildren = [
-			E('code', { 'class': 'usteer-opt-name' }, opt.name),
-			E('span', { 'class': 'usteer-badges' }, [
+		if (opt.min != null || opt.max != null)
+			metaParts.push(_('Range: %s').format(rangeText));
+		else if (opt.unit)
+			metaParts.push(_('Unit: %s').format(opt.unit));
+		var info = [
+			E('div', { 'class': 'usteer-opt-head' }, [
+				E('code', { 'class': 'usteer-opt-name' }, opt.name),
 				E('span', {
-					'class': 'usteer-badge ' + (changed ? 'warn' : 'muted'),
-					'data-opt-changed': safeDomId(opt.name)
-				}, changed ? _('Changed') : _('Default'))
+					'class': 'usteer-badge warn',
+					'data-opt-changed': safeDomId(opt.name),
+					'style': changed ? '' : 'display:none'
+				}, _('Changed'))
 			])
 		];
-		var desc = E('p', { 'class': 'usteer-opt-desc' },
-			firstString(opt.description, _('No description supplied by the daemon for this option.')));
+		var descText = firstString(opt.description, '');
+		if (descText)
+			info.push(E('p', { 'class': 'usteer-opt-desc' }, descText));
+		info.push(E('div', { 'class': 'usteer-opt-meta' }, metaParts.join(' · ')));
 		var controls;
 		if (opt.kind === 'section') {
 			var spec = H.sectionSpecByOption(st.schema, opt.name);
@@ -4838,8 +4857,7 @@ return view.extend({
 					_('Schema mismatch: section option %s has no dedicated editor mapping in this app. Its value is shown read-only so it is not hidden.').format(opt.name)));
 			} else {
 				sectionNodes.push(E('p', { 'class': 'usteer-muted' },
-					_('Value: %s. Edit these entries in the %s view; the schema-defined fields are %s.').format(
-						this._formatOptionValue(opt, st.effective[opt.name]),
+					_('Edit these entries in the %s view; the schema-defined fields are %s.').format(
 						spec.view === 'clients' ? _('Clients') : _('Network'),
 						spec.fields.map(function(f) { return f.uci; }).join(', '))));
 				sectionNodes.push(E('div', { 'class': 'usteer-actions' }, [
@@ -4892,7 +4910,7 @@ return view.extend({
 				input = E('textarea', {
 					'id': id,
 					'class': 'cbi-input-textarea',
-					'rows': 3,
+					'rows': 2,
 					'placeholder': _('One value per line'),
 					'input': function(ev) { self._setSettingDraft(opt, ev.target.value); }
 				}, listItems.join('\n'));
@@ -4912,23 +4930,21 @@ return view.extend({
 					attrs['placeholder'] = opt.unit;
 				input = E('input', attrs);
 			}
+			var resetBtn = E('button', {
+				'type': 'button',
+				'class': 'btn usteer-opt-reset',
+				'title': _('Reset to default'),
+				'data-opt-reset': safeDomId(opt.name),
+				'style': changed ? '' : 'display:none',
+				'click': function() { self._resetSettingFieldToDefault(opt); }
+			}, _('Reset'));
 			controls = E('div', { 'class': 'usteer-opt-control' }, [
-				input,
-				E('div', { 'class': 'usteer-opt-help' }, E('span', { 'class': 'usteer-muted' }, defaultText)),
-				E('div', { 'class': 'usteer-error', 'data-opt-error': safeDomId(opt.name), 'role': 'alert', 'style': err ? '' : 'display:none' }, err),
-				E('div', { 'class': 'usteer-actions' }, [
-					E('button', {
-						'type': 'button',
-						'class': 'btn',
-						'click': function() { self._resetSettingFieldToDefault(opt); }
-					}, _('Reset to default'))
-				])
+				E('div', { 'class': 'usteer-opt-control-row' }, [ input, resetBtn ]),
+				E('div', { 'class': 'usteer-error', 'data-opt-error': safeDomId(opt.name), 'role': 'alert', 'style': err ? '' : 'display:none' }, err)
 			]);
 		}
 		return E('div', { 'class': 'usteer-opt', 'data-option': opt.name }, [
-			E('div', { 'class': 'usteer-opt-head' }, headChildren),
-			desc,
-			E('div', { 'class': 'usteer-opt-meta' }, meta),
+			E('div', { 'class': 'usteer-opt-info' }, info),
 			controls
 		]);
 	},
