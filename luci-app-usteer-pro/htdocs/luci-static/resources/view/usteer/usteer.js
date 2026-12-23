@@ -4335,6 +4335,7 @@ return view.extend({
 	},
 
 	_buildNetworkHearingContent: function() {
+		var self = this;
 		var st = this.state;
 		var uiState = st.networkUI;
 		var query = String(uiState.hearingQuery || '').trim().toLowerCase();
@@ -4409,7 +4410,7 @@ return view.extend({
 						return E('tr', {}, [
 							E('td', {}, [
 								E('a', {
-									'href': '#' + this._tabRoute('clients', { client: c.mac }),
+									'href': self._urlFor('clients', c.mac),
 									'click': function(ev) {
 										ev.preventDefault();
 										st.clientsUI.query = c.mac;
@@ -4844,7 +4845,7 @@ return view.extend({
 				sectionNodes.push(E('div', { 'class': 'usteer-actions' }, [
 					E('a', {
 						'class': 'btn',
-						'href': '#' + this._tabRoute(spec.view === 'clients' ? 'clients' : 'network')
+						'href': this._urlFor(spec.view === 'clients' ? 'clients' : 'network')
 					}, spec.view === 'clients' ? _('Open Clients overrides') : _('Open Network class and radio editor'))
 				]));
 			}
