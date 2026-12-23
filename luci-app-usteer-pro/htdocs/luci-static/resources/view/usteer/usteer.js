@@ -1149,7 +1149,16 @@ return view.extend({
 			view = this._renderOverview();
 			break;
 		}
-		this.contentEl.appendChild(view);
+		if (Array.isArray(view)) {
+			_flattenChildren(view, []).forEach(function(node) {
+				if (node && typeof node === 'object' && typeof node.nodeType === 'number')
+					this.contentEl.appendChild(node);
+				else if (node !== null && node !== undefined && node !== false)
+					this.contentEl.appendChild(document.createTextNode(String(node)));
+			}, this);
+		} else if (view) {
+			this.contentEl.appendChild(view);
+		}
 	},
 
 	_poll: function() {
