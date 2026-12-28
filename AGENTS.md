@@ -10,7 +10,9 @@ the package table and the net-snmp rebase procedure — don't duplicate them her
 - Flat layout: one directory per package with its `Makefile` at the package
   root; `scripts/feeds` scans this directly. No wrapper feeds needed.
 - Overrides of stock feed copies: `net-snmp` and `tailscale` (packages feed)
-  track the upstream version and are **never HEAD-stamped**. All overrides
+  track the upstream version and are **never HEAD-stamped**. `tailscale-lite`
+  is the companion trimmed build (same upstream version, `CONFLICTS:=tailscale`)
+  and is also never HEAD-stamped. All overrides
   require the builder to `feeds uninstall` the stock package before
   `feeds install` so the feed copy wins. `luci-app-usteer-pro` is a renamed
   fork of stock `luci-app-usteer` (not an override): it uses its own package
